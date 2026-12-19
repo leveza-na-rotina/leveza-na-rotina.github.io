@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desafio 21 Dias — Leveza na Rotina</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0b2014,#14532d 55%,#052e16);color:#fff;margin:0;padding:16px}
+main{max-width:640px;margin:auto}
+.hero{text-align:center;padding:22px 8px 8px}
+.hero .emoji{font-size:52px}
+.hero h1{font-size:40px;margin:6px 0;line-height:1.05}
+.hero p{opacity:.88;margin:6px 0}
+nav{display:flex;gap:6px;position:sticky;top:8px;z-index:9;background:#052e16e6;padding:6px;border-radius:16px;backdrop-filter:blur(6px)}
+nav button{flex:1;padding:12px 2px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+nav button.on{background:#ffd23f;color:#111}
+.card{background:#ffffff14;border:1px solid #ffffff2b;border-radius:20px;padding:20px;margin:16px 0}
+h2{margin:0 0 14px;font-size:23px}
+h3{margin:16px 0 8px}
+button.cta{width:100%;padding:16px;border:0;border-radius:15px;background:#ffd23f;color:#111;font-size:19px;font-weight:900;cursor:pointer;margin-top:12px}
+button.ghost{width:100%;padding:13px;border:1px solid #ffffff55;border-radius:15px;background:transparent;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{padding:14px 0;text-align:center;border-radius:12px;background:#ffffff22;font-weight:800;cursor:pointer}
+.day.done{background:#ffd23f;color:#111}
+.day.prot{background:#7dd3fc;color:#082f49}
+.day.lock{opacity:.35}
+.day.today{outline:3px solid #fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.metric{background:#00000055;border-radius:16px;padding:16px 8px;text-align:center}
+.metric b{display:block;font-size:28px;color:#ffd23f}
+.metric span{font-size:13px;opacity:.85}
+.barwrap{background:#00000066;border-radius:99px;height:22px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ffb703);transition:width .5s}
+label.miss{display:flex;gap:12px;align-items:center;background:#00000033;padding:15px;border-radius:13px;margin:9px 0;cursor:pointer;font-size:17px}
+label.miss input{width:26px;height:26px;accent-color:#ffd23f;flex:none}
+label.miss.checked{opacity:.55;text-decoration:line-through}
+.xp{margin-left:auto;background:#ffd23f;color:#111;font-weight:900;border-radius:99px;padding:2px 10px;font-size:13px;text-decoration:none}
+input[type=text],input[type=number],select{width:100%;padding:14px;border-radius:12px;border:0;font-size:17px;margin:6px 0 12px}
+input[type=range]{width:100%;accent-color:#ffd23f;height:34px}
+small{opacity:.78}
+.lesson{background:#ffd23f22;border-left:5px solid #ffd23f;border-radius:0 13px 13px 0;padding:13px 15px;margin:14px 0}
+.chip{display:inline-block;background:#ffffff22;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800;margin:2px}
+details{background:#00000033;border-radius:13px;padding:14px 16px;margin:9px 0}
+summary{font-weight:900;cursor:pointer;font-size:17px}
+.shopbtn{width:auto;padding:12px 15px;margin:5px;border:0;border-radius:99px;background:#fff;color:#14532d;font-weight:800;font-size:15px;cursor:pointer}
+.shopbtn.got{opacity:.4;text-decoration:line-through}
+.weekbtn{flex:1;padding:12px;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-weight:900;cursor:pointer}
+.weekbtn.on{background:#ffd23f;color:#111}
+.timer{font-size:64px;font-weight:900;text-align:center;color:#ffd23f;margin:8px 0}
+.center{text-align:center}
+.hist{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:14px}
+.hist div{flex:1;background:linear-gradient(180deg,#ffd23f,#ffb703);border-radius:8px 8px 0 0;min-height:8px;position:relative}
+.hist span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ffd23f;color:#111;font-weight:900;padding:14px 20px;border-radius:99px;z-index:60;box-shadow:0 10px 30px #0008;display:none;max-width:92vw;text-align:center}
+.tabpage{display:none}.tabpage.on{display:block}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="emoji">🔥</div>
+<h1>Desafio 21 Dias</h1>
+<p><b>Leveza na Rotina</b> — um hábito por dia, sem dieta maluca.</p>
+<p id="saudacao"></p>
+</section>
+
+<nav id="menu">
+<button data-tab="hoje" class="on">🔥 Hoje</button>
+<button data-tab="mapa">🗺️ Mapa</button>
+<button data-tab="comida">🍽️ Comida</button>
+<button data-tab="movimento">🚶 Mover</button>
+<button data-tab="progresso">📈 Progresso</button>
+</nav>
+
+<!-- HOJE -->
+<div class="tabpage on" id="tab-hoje">
+<section class="card" id="onboarding" style="display:none">
+<h2>👋 Antes de começar</h2>
+<p>Me conta rapidinho pra deixar o desafio com a sua cara. Fica salvo no seu celular.</p>
+<label>Seu nome<input type="text" id="nomeInput" placeholder="Como posso te chamar?"></label>
+<label>Sua altura (cm)<input type="number" id="alturaInput" placeholder="Ex.: 165"></label><label>Seu peso inicial (kg)<input type="number" step="0.1" id="pesoInput" placeholder="Ex.: 72,5"></label><label>Seu foco principal
+<select id="focoInput">
+<option value="criar uma rotina que caiba na minha vida">Criar rotina</option>
+<option value="organizar minha alimentação sem dieta maluca">Organizar a alimentação</option>
+<option value="me movimentar mais todos os dias">Me movimentar mais</option>
+<option value="ter mais energia e dormir melhor">Energia e sono</option>
+</select></label>
+<button class="cta" onclick="salvarPerfil()">Começar meu Dia 1 ✨</button>
+</section>
+
+<section class="card">
+<h2>Seu progresso</h2>
+<div class="cols3">
+<div class="metric"><b id="mDias">0/21</b><span>dias feitos</span></div>
+<div class="metric"><b id="mSeq">0 🔥</b><span>sequência</span></div>
+<div class="metric"><b id="mXp">0</b><span>XP · <span id="mNivel">Iniciante</span></span></div>
+</div>
+<div class="barwrap"><div class="bar" id="bar"></div></div>
+<p class="center"><small id="mFalta"></small></p>
+<p class="center"><span class="chip" id="mProtecao">🛡️ Proteções: 1</span></p>
+</section>
+
+<section class="card" id="diaCard"></section>
+
+<section class="card">
+<h2>🌡️ Check-in de hoje</h2>
+<p>Como você está? Isso ajuda a perceber seu progresso além da balança.</p>
+<label>Energia: <b id="energiaV">5</b>/10<input type="range" id="energia" min="1" max="10" value="5" oninput="energiaV.textContent=this.value"></label>
+<label>Humor: <b id="humorV">5</b>/10<input type="range" id="humor" min="1" max="10" value="5" oninput="humorV.textContent=this.value"></label>
+<label>Sono da noite passada: <b id="sonoV">7</b>h<input type="range" id="sono" min="3" max="11" step="0.5" value="7" oninput="sonoV.textContent=this.value"></label>
+<button class="ghost" onclick="salvarCheckin()">Salvar check-in (+5 XP)</button>
+<p id="checkinInfo"></p>
+</section>
+</div>
+
+<!-- MAPA -->
+<div class="tabpage" id="tab-mapa">
+<section class="card">
+<h2>🗺️ Mapa dos 21 dias</h2>
+<p><span class="chip">Semana 1 · Base</span><span class="chip">Semana 2 · Ritmo</span><span class="chip">Semana 3 · Autonomia</span></p>
+<div class="grid" id="mapa"></div>
+<p><small>✓ dia feito · 🛡️ dia protegido · toca num dia pra ver as missões dele.</small></p>
+</section>
+<section class="card">
+<h2>🏆 Conquistas</h2>
+<div id="conquistas"></div>
+</section>
+<section class="card">
+<h2>🧠 Mentalidade do dia</h2>
+<p id="mente" style="font-size:19px"></p>
+<button class="ghost" onclick="novaMente()">Outra reflexão</button>
+</section>
+</div>
+
+<!-- COMIDA -->
+<div class="tabpage" id="tab-comida">
+<section class="card">
+<h2>📅 Cardápio da semana</h2>
+<div style="display:flex;gap:8px">
+<button class="weekbtn on" onclick="semanaCardapio(0,this)">Semana 1</button>
+<button class="weekbtn" onclick="semanaCardapio(1,this)">Semana 2</button>
+<button class="weekbtn" onclick="semanaCardapio(2,this)">Semana 3</button>
+</div>
+<div id="cardapio"></div>
+<p><small>Almoço/jantar de referência. Ajusta a porção pela sua fome: metade do prato salada/legumes, 1/4 proteína, 1/4 carboidrato.</small></p>
+</section>
+<section class="card">
+<h2>🍽️ Receitas rápidas</h2>
+<div id="receitas"></div>
+</section>
+<section class="card">
+<h2>🛒 Lista de compras</h2>
+<p>Toca no item quando colocar no carrinho.</p>
+<div id="shop"></div>
+<p id="shopInfo"></p>
+<button class="ghost" onclick="copiarTexto(listaComprasTexto(),'Lista copiada! 🛒')">Copiar lista de compras</button>
+</section>
+<section class="card">
+<h2>🔄 Trocas inteligentes</h2>
+<div id="trocas"></div>
+</section>
+</div>
+
+<!-- MOVIMENTO -->
+<div class="tabpage" id="tab-movimento">
+<section class="card">
+<h2>🚶 Caminhada do dia</h2>
+<label>Minutos que você consegue hoje: <b id="minV">30</b> min
+<input type="range" id="minutos" min="10" max="90" step="5" value="30" oninput="caminhada()"></label>
+<div class="cols">
+<div class="metric"><b id="dist">2,4 km</b><span>distância aprox.</span></div>
+<div class="metric"><b id="queima">120 kcal</b><span>queima aprox.</span></div>
+</div>
+<p id="desafioCaminhada"></p>
+<p><small>Estimativa educativa pelo ritmo médio de caminhada. O que conta é sair do lugar.</small></p>
+</section>
+<section class="card">
+<h2>🏠 Movimento em casa · 10 min</h2>
+<div class="timer" id="timer">10:00</div>
+<p class="center" id="exercicioAtual"><b>Pronto pra começar?</b></p>
+<div class="cols">
+<button class="cta" id="btnTimer" onclick="toggleTimer()">▶ Começar</button>
+<button class="ghost" onclick="resetTimer()">↺ Reiniciar</button>
+</div>
+<div id="treino" style="margin-top:14px"></div>
+</section>
+</div>
+
+<!-- PROGRESSO -->
+<div class="tabpage" id="tab-progresso">
+<section class="card">
+<h2>⚖️ Peso e medidas</h2>
+<label>Peso de hoje (kg)<input type="number" id="pesoHoje" step="0.1" placeholder="Ex.: 72,5"></label>
+<label>Cintura (cm) — opcional<input type="number" id="cinturaHoje" step="0.5" placeholder="Ex.: 84"></label>
+<button class="cta" onclick="salvarPeso()">Registrar</button>
+<p id="pesoInfo"></p>
+<div class="hist" id="histChart"></div>
+<p><small>Pesa 1x por semana, no mesmo horário. O número oscila com água e comida — olha a tendência, não o dia isolado.</small></p>
+</section>
+<section class="card">
+<h2>📣 Compartilhar meu progresso</h2>
+<p>Chama alguém pra fazer junto: quem tem companhia mantém a sequência por mais tempo.</p>
+<button class="cta" onclick="compartilhar()">Copiar meu progresso</button>
+</section>
+<section class="card">
+<h2>⚙️ Recomeçar</h2>
+<p>Quer zerar tudo e começar do Dia 1?</p>
+<button class="ghost" onclick="reiniciar()">Reiniciar desafio</button>
+</section>
+</div>
+
+<p><small>Conteúdo educativo de hábitos e rotina, sem promessa de resultado. Não substitui nutricionista ou médico. Resultados variam de pessoa para pessoa.</small></p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DIAS=[
+{m:["Beber 2L de água","Caminhar 15 min","Prato: metade salada"],l:"Dia 1 é só começar. Não tenta mudar tudo hoje: três coisas simples, feitas, valem mais que um plano perfeito abandonado. Você cuida de todo mundo. Aqui, é sua vez."},
+{m:["Proteína no café da manhã","Caminhar 15 min","Sem refrigerante hoje"],l:"Proteína de manhã segura a fome por horas. Ovo, iogurte natural ou queijo já resolvem. Você já superou dias que achou que não ia aguentar."},
+{m:["Dormir 7h ou mais","Caminhar 20 min","Lanche planejado"],l:"Sono ruim aumenta a fome no dia seguinte. Dormir bem também é parte da rotina leve. Descansar não é preguiça. É recarregar pra continuar."},
+{m:["Água antes das refeições","Caminhar 20 min","Trocar fritura por forno/air fryer"],l:"Um copo de água antes de comer ajuda a perceber a saciedade na hora certa. Um passo de cada vez. Você não precisa dar conta de tudo hoje."},
+{m:["Fruta no lanche","Caminhar 25 min","Jantar leve"],l:"Lanche planejado evita o belisco sem fim. Deixa a fruta visível, não escondida na gaveta. Se cuidar não é egoísmo. É o que te mantém de pé."},
+{m:["Proteína em todas as refeições","Caminhar 25 min","Sem beliscar entre refeições"],l:"Fome de verdade aparece no estômago; vontade aparece na cabeça. Espera 10 min e vê qual é. Dias difíceis passam. Você fica."},
+{m:["10 min só pra você, sem culpa","Caminhar 30 min","Preparar a lista de compras"],l:"Semana 1 feita: você construiu a base. Revisa o que foi fácil e repete — constância é repetir o que funciona. Semana 1 vencida por você, pra você."},
+{m:["Água: meta cheia","Caminhar 30 min","Prato certo no almoço"],l:"Semana 2 é ritmo. O segredo não é intensidade, é não quebrar a sequência. Constância é amor-próprio em prática."},
+{m:["Café da manhã reforçado","Caminhar 30 min","Doce só se for planejado"],l:"Doce proibido vira obsessão. Doce planejado, comido devagar, vira só um doce. Você merece comer bem sem culpa."},
+{m:["Dormir cedo hoje","Caminhar 35 min","Legumes no jantar"],l:"Metade do caminho chegando. Se um dia sair do trilho, usa a proteção e segue — um dia não apaga os outros. Se hoje pesou, respira. Amanhã é outro dia — e você continua."},
+{m:["Água + proteína em dia","Caminhar 35 min","Sem refrigerante hoje"],l:"Trocar o refrigerante por água com gás e limão mantém o ritual sem o açúcar. Troca pequena, orgulho grande."},
+{m:["Lanche com iogurte natural","Caminhar 35 min","Comer devagar, sem celular"],l:"Leva uns 20 minutos pro cérebro registrar saciedade. Comer devagar é ferramenta, não frescura. Comer devagar também é se respeitar."},
+{m:["Fruta + castanhas no lanche","Caminhar 40 min","Jantar sem tela"],l:"Ambiente manda: o que está fácil e visível é o que você come. Arruma a cozinha a seu favor. Sua casa, suas regras, seu ritmo."},
+{m:["Autocuidado: banho demorado ou chá em paz","Caminhar 40 min","Revisar peso e medidas"],l:"14 dias! Compara energia, sono e roupa — não só a balança. Progresso tem várias caras. Metade do caminho: olha tudo que você já aguentou e venceu."},
+{m:["Água: meta cheia","Caminhar 40 min","Prato certo o dia todo"],l:"Semana 3 é autonomia: você já sabe montar seu prato sem pensar muito. Isso é o hábito nascendo. Autonomia é liberdade. E você está conquistando a sua."},
+{m:["Proteína reforçada","Caminhar 45 min","Fazer 1 troca inteligente"],l:"Troca inteligente não é castigo: é a mesma comida, feita de um jeito mais leve. Você não precisa ser perfeita. Precisa continuar tentando."},
+{m:["Dormir 7h ou mais","Caminhar 45 min","Sem beliscar entre refeições"],l:"Seu corpo responde ao que você repete. Repete o simples. Seu corpo é sua casa. Cuida dele com carinho."},
+{m:["Caminhada longa no seu ritmo","Água: meta cheia","Lanche planejado"],l:"Caminhada longa de fim de semana conta como treino e como descanso pra cabeça. Caminhar também limpa a cabeça de quem carrega o mundo."},
+{m:["Revisar compras da semana","Caminhar 45 min","Jantar leve"],l:"Quem compra certo, come certo sem esforço. A decisão boa é tomada no mercado, não na fome. Decisão boa é autocuidado antecipado."},
+{m:["Rotina completa hoje","Caminhar 50 min","Preparar o Dia 21"],l:"Quase lá. Amanhã é celebração — e o plano pra continuar depois do desafio. Quase lá, mulher forte. Não solta agora."},
+{m:["Celebrar: desafio completo 🎉","Caminhar 50 min","Registrar peso, medidas e foto"],l:"21 dias de constância provam que você consegue. Agora escolhe: repetir o ciclo ou manter as 3 missões que mais funcionaram pra você. 21 dias provam: você consegue. Sempre conseguiu."}
+];
+const CARDAPIOS=[
+[["Seg","Frango grelhado + arroz + salada"],["Ter","Peixe assado + batata + legumes"],["Qua","Omelete completo + fruta"],["Qui","Carne moída magra + mandioca"],["Sex","Salada completa com atum"],["Sáb","Batata recheada com frango"],["Dom","Sopa de legumes com carne"]],
+[["Seg","Frango desfiado + arroz integral + salada"],["Ter","Ovos mexidos + batata-doce + legumes"],["Qua","Peixe grelhado + arroz + salada"],["Qui","Frango assado + mandioca + couve"],["Sex","Salada completa com ovo cozido"],["Sáb","Wrap integral de frango"],["Dom","Sopa de abóbora com frango"]],
+[["Seg","Carne magra + arroz + salada"],["Ter","Frango grelhado + batata + legumes"],["Qua","Atum + arroz + salada"],["Qui","Omelete de legumes + fruta"],["Sex","Peixe assado + mandioca"],["Sáb","Batata recheada com carne"],["Dom","Sopa de legumes com frango"]]
+];
+const RECEITAS=[
+["🍳 Omelete de legumes","2 ovos, tomate, cebola, cheiro-verde, 1 fio de azeite.","Bate os ovos, mistura os legumes picados e faz na frigideira antiaderente em fogo baixo. 5 minutos."],
+["🍗 Frango grelhado suculento","Filé de frango, alho, limão, sal, páprica.","Tempera 15 min, grelha 5 min de cada lado sem ficar mexendo. Descansa 2 min antes de cortar."],
+["🥔 Batata recheada leve","Batata grande, frango desfiado, requeijão light, cheiro-verde.","Assa a batata até macia, abre, amassa o miolo com requeijão e mistura o frango. Volta 5 min pro forno."],
+["🥗 Salada completa","Folhas, tomate, cenoura, ovo cozido ou atum, azeite e limão.","Monta com proteína de verdade pra virar refeição, não acompanhamento. Tempera na hora de comer."],
+["🍌 Vitamina que sustenta","Banana, leite ou iogurte natural, 2 colheres de aveia, canela.","Bate tudo. Ótima pro café da manhã ou lanche da tarde."],
+["🍲 Sopa de legumes com carne","Carne magra em cubos, batata, cenoura, abobrinha, cebola, alho.","Refoga a carne, junta água e legumes, cozinha até tudo macio. Faz panela grande e congela porções."],
+["🥙 Wrap integral de atum","Tortilha integral, atum, alface, tomate, iogurte natural temperado.","Mistura atum com iogurte e temperos, monta e enrola. Lanche/jantar em 5 minutos."],
+["🐟 Peixe assado simples","Filé de peixe, limão, alho, azeite, ervas.","Tempera, assa 15–20 min a 200°C. Serve com batata e legumes."]
+];
+const COMPRAS=["🥚 Ovos","🍗 Frango","🐟 Peixe/atum","🥩 Carne magra","🥛 Iogurte natural","🍚 Arroz e feijão","🥔 Batata e mandioca","🍌 Frutas","🥬 Verduras e salada","🥕 Legumes","🌾 Aveia","🫒 Azeite e castanhas"];
+const TROCAS=["🥤 Refrigerante → água com gás + limão","🍟 Fritura → air fryer/forno","🍫 Doce todo dia → fruta + iogurte","🍪 Beliscar sem parar → lanche planejado","🧈 Manteiga em tudo → fio de azeite","🍞 Pão com margarina → pão com ovo"];
+const TREINO=[["Agachamento na cadeira","3x10"],["Caminhada no lugar","3 min"],["Flexão na parede","3x10"],["Elevação de joelhos","2 min"],["Alongamento completo","3 min"]];
+const MENTES=["Você não precisa ser perfeito, precisa ser constante.","Um dia ruim não apaga uma semana boa.","Quem cuida da rotina, colhe o resultado.","Comece pequeno, mas comece hoje.","Seu corpo responde ao que você repete.","Motivação começa, hábito continua.","Não é sobre nunca falhar. É sobre sempre voltar."];
+
+let S={nome:"",foco:"",altura:null,pesoInicial:null,feitos:[],protegidos:[],checkins:{},pesos:[],compras:[],trocas:[]};
+try{const salvo=JSON.parse(localStorage.getItem("leveza21")||"null");if(salvo)S=Object.assign(S,salvo);}catch(e){}
+let diaAberto=Math.min(S.feitos.length+S.protegidos.length,20);
+function salvar(){try{localStorage.setItem("leveza21",JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3200);}
+function diaAtual(){return Math.min(S.feitos.length+S.protegidos.length,20);}
+function xpTotal(){return S.feitos.length*30+S.protegidos.length*10+Object.keys(S.checkins).length*5;}
+function nivel(xp){return xp>=600?"🏆 Leveza total":xp>=420?"💪 Ritmo forte":xp>=210?"⭐ Constante":xp>=90?"🌱 Pegando ritmo":"Iniciante";}
+function protecoes(){return 1+(S.feitos.length>=7?1:0)+(S.feitos.length>=14?1:0)-S.protegidos.length;}
+
+function render(){
+  const xp=xpTotal(),feitos=S.feitos.length,total=feitos+S.protegidos.length;
+  $("mDias").textContent=feitos+"/21";
+  $("mSeq").textContent=total+" 🔥";
+  $("mXp").textContent=xp;
+  $("mNivel").textContent=nivel(xp);
+  $("bar").style.width=(total/21*100)+"%";
+  $("mFalta").textContent=total>=21?"Desafio completo! 🎉":("Faltam "+(21-total)+" dias · você está no Dia "+(total+1));
+  $("mProtecao").textContent="🛡️ Proteções: "+protecoes()+" (ganha +1 nos dias 7 e 14)";
+  $("saudacao").innerHTML=S.nome?("Oi, <b>"+S.nome+"</b>! Seu foco: "+S.foco+"."):"";
+  $("onboarding").style.display=S.nome?"none":"block";
+  $("mapa").innerHTML=DIAS.map((_,i)=>{
+    const cls=S.feitos.includes(i)?"done":S.protegidos.includes(i)?"prot":i>total?"lock":"";
+    const hoje=i===diaAtual()&&total<21?" today":"";
+    const label=S.feitos.includes(i)?"✓":S.protegidos.includes(i)?"🛡️":i+1;
+    return '<div class="day '+cls+hoje+'" onclick="abrirDia('+i+')">'+label+"</div>";
+  }).join("");
+  abrirDia(diaAberto,true);
+  renderConquistas();renderShop();renderTrocas();renderPesos();
+}
+function abrirDia(i,manter){
+  diaAberto=i;
+  const feito=S.feitos.includes(i),prot=S.protegidos.includes(i),liberado=i<=S.feitos.length+S.protegidos.length;
+  const semana=i<7?"Semana 1 · Base":i<14?"Semana 2 · Ritmo":"Semana 3 · Autonomia";
+  let html="<h2>Dia "+(i+1)+" de 21</h2><span class='chip'>"+semana+"</span>";
+  html+="<div class='lesson'>💡 "+DIAS[i].l+"</div>";
+  if(!liberado){html+="<p>🔒 Complete os dias anteriores pra desbloquear este.</p>";}
+  else{
+    html+=DIAS[i].m.map((m,j)=>'<label class="miss'+(feito?" checked":"")+'"><input type="checkbox" class="missCheck" '+(feito?"checked disabled":"")+' onchange="this.parentNode.classList.toggle(\'checked\',this.checked)">'+m+'<span class="xp">+10 XP</span></label>').join("");
+    if(feito)html+="<button class='cta' disabled>Dia concluído ✓ +30 XP</button>";
+    else if(prot)html+="<button class='cta' disabled>Dia protegido 🛡️ sequência mantida</button>";
+    else{
+      html+="<button class='cta' onclick='concluirDia("+i+")'>Concluir Dia "+(i+1)+" 🎉</button>";
+      if(protecoes()>0)html+="<button class='ghost' onclick='protegerDia("+i+")'>🛡️ Hoje foi difícil — usar proteção ("+protecoes()+" restante"+(protecoes()>1?"s":"")+")</button>";
+    }
+  }
+  $("diaCard").innerHTML=html;
+  if(!manter)window.scrollTo({top:0,behavior:"smooth"});
+}
+function concluirDia(i){
+  const checks=[...document.querySelectorAll(".missCheck")];
+  if(checks.some(c=>!c.checked)){toast("Marca as 3 missões primeiro 💪");return;}
+  if(!S.feitos.includes(i))S.feitos.push(i);
+  S.feitos.sort((a,b)=>a-b);salvar();confete();
+  diaAberto=diaAtual();render();
+  toast(S.feitos.length+S.protegidos.length>=21?"Desafio completo! 🏆🎉":"Dia feito! +30 XP · sequência "+(S.feitos.length+S.protegidos.length)+" 🔥");
+}
+function protegerDia(i){
+  if(protecoes()<=0){toast("Sem proteções restantes 😅");return;}
+  if(!S.protegidos.includes(i))S.protegidos.push(i);
+  S.protegidos.sort((a,b)=>a-b);salvar();
+  diaAberto=diaAtual();render();
+  toast("Proteção usada 🛡️ Sequência mantida. Amanhã você volta!");
+}
+function salvarPerfil(){
+  S.nome=$("nomeInput").value.trim();S.foco=$("focoInput").value;S.altura=parseFloat($("alturaInput").value)||null;S.pesoInicial=parseFloat($("pesoInput").value)||null;if(S.pesoInicial&&!S.pesos.length)S.pesos.push({d:new Date().toLocaleDateString("pt-BR"),p:S.pesoInicial,c:null});
+  if(!S.nome){toast("Me diz seu nome primeiro 😊");return;}
+  salvar();render();toast("Bora, "+S.nome+"! Dia 1 liberado 🔥");
+}
+function salvarCheckin(){
+  const hoje=new Date().toISOString().slice(0,10);
+  const novo=!S.checkins[hoje];
+  S.checkins[hoje]={energia:+$("energia").value,humor:+$("humor").value,sono:+$("sono").value};
+  salvar();render();
+  $("checkinInfo").textContent="Check-in salvo ✓ Energia "+S.checkins[hoje].energia+"/10 · Humor "+S.checkins[hoje].humor+"/10 · Sono "+S.checkins[hoje].sono+"h";
+  toast(novo?"Check-in salvo! +5 XP 🌡️":"Check-in atualizado ✓");
+}
+function renderConquistas(){
+  const f=S.feitos.length;
+  const c=[["🌱 Primeiro dia",f>=1],["🔥 3 dias seguidos",f>=3],["⭐ Uma semana completa",f>=7],["💪 14 dias de constância",f>=14],["🏆 Desafio completo",f>=21],["📝 Primeiro check-in",Object.keys(S.checkins).length>=1],["⚖️ Primeiro registro de peso",S.pesos.length>=1]];
+  $("conquistas").innerHTML=c.map(x=>'<p style="opacity:'+(x[1]?1:.35)+'">'+x[0]+(x[1]?" ✓":" 🔒")+"</p>").join("");
+}
+let mi=0;
+function novaMente(){mi=(mi+1)%MENTES.length;$("mente").textContent=MENTES[mi];}
+function semanaCardapio(s,btn){
+  document.querySelectorAll(".weekbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  $("cardapio").innerHTML=CARDAPIOS[s].map(d=>"<p><b>"+d[0]+"</b> — "+d[1]+"</p>").join("");
+}
+function renderReceitas(){
+  $("receitas").innerHTML=RECEITAS.map(r=>"<details><summary>"+r[0]+"</summary><p><b>Ingredientes:</b> "+r[1]+"</p><p><b>Como faz:</b> "+r[2]+"</p></details>").join("");
+}
+function renderShop(){
+  $("shop").innerHTML=COMPRAS.map((item,i)=>'<button class="shopbtn'+(S.compras.includes(i)?" got":"")+'" onclick="toggleCompra('+i+')">'+item+"</button>").join("");
+  $("shopInfo").textContent=S.compras.length+" de "+COMPRAS.length+" itens no carrinho 🛒";
+}
+function toggleCompra(i){
+  S.compras=S.compras.includes(i)?S.compras.filter(x=>x!==i):[...S.compras,i];
+  salvar();renderShop();
+}
+function listaComprasTexto(){return "🛒 Lista de compras — Leveza na Rotina\n"+COMPRAS.map(c=>"- "+c).join("\n");}
+function renderTrocas(){
+  $("trocas").innerHTML=TROCAS.map((t,i)=>'<button class="ghost" style="'+(S.trocas.includes(i)?"background:#ffd23f;color:#111;border-color:#ffd23f":"")+'" onclick="toggleTroca('+i+')">'+t+(S.trocas.includes(i)?" ✓":"")+"</button>").join("");
+}
+function toggleTroca(i){
+  S.trocas=S.trocas.includes(i)?S.trocas.filter(x=>x!==i):[...S.trocas,i];
+  salvar();renderTrocas();
+  if(S.trocas.includes(i))toast("Troca aceita! Pequena mudança, todo dia 🔄");
+}
+function caminhada(){
+  const m=+$("minutos").value;$("minV").textContent=m;
+  $("dist").textContent=(m*0.08).toFixed(1).replace(".",",")+" km";
+  $("queima").textContent=Math.round(m*4)+" kcal";
+  $("desafioCaminhada").innerHTML="Desafio da semana: <b>"+m+" min/dia</b> = "+(m*7)+" min e cerca de <b>"+(Math.round(m*4)*7).toLocaleString("pt-BR")+" kcal</b> na semana.";
+}
+function renderTreino(){
+  $("treino").innerHTML=TREINO.map(t=>'<label class="miss"><input type="checkbox" onchange="this.parentNode.classList.toggle(\'checked\',this.checked)">'+t[0]+'<span class="xp">'+t[1]+"</span></label>").join("");
+}
+let timerSeg=600,timerInt=null;
+function fmtTimer(){$("timer").textContent=String(Math.floor(timerSeg/60)).padStart(2,"0")+":"+String(timerSeg%60).padStart(2,"0");}
+function toggleTimer(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;$("btnTimer").textContent="▶ Continuar";return;}
+  $("btnTimer").textContent="⏸ Pausar";
+  timerInt=setInterval(()=>{
+    timerSeg--;fmtTimer();
+    const idx=Math.min(4,Math.floor((600-timerSeg)/120));
+    $("exercicioAtual").innerHTML="<b>Agora:</b> "+TREINO[idx][0]+" · "+TREINO[idx][1];
+    if(timerSeg<=0){clearInterval(timerInt);timerInt=null;$("btnTimer").textContent="▶ Começar";$("exercicioAtual").innerHTML="<b>Treino completo! 🎉</b>";confete();toast("10 min de movimento feitos! 💪");}
+  },1000);
+}
+function resetTimer(){clearInterval(timerInt);timerInt=null;timerSeg=600;fmtTimer();$("btnTimer").textContent="▶ Começar";$("exercicioAtual").innerHTML="<b>Pronto pra começar?</b>";}
+function salvarPeso(){
+  const v=parseFloat($("pesoHoje").value),c=parseFloat($("cinturaHoje").value);
+  if(!v){toast("Coloca seu peso primeiro ⚖️");return;}
+  S.pesos.push({d:new Date().toLocaleDateString("pt-BR"),p:v,c:c||null});
+  salvar();render();toast("Registrado ✓");
+}
+function renderPesos(){
+  if(!S.pesos.length){$("pesoInfo").textContent="Nenhum registro ainda. O primeiro é sua linha de partida.";$("histChart").innerHTML="";return;}
+  const ult=S.pesos[S.pesos.length-1],pri=S.pesos[0],dif=(ult.p-pri.p).toFixed(1);
+  $("pesoInfo").innerHTML="Último registro: <b>"+ult.p+" kg</b> ("+ult.d+")"+(ult.c?" · cintura "+ult.c+" cm":"")+(S.pesos.length>1?" · desde o início: <b>"+(dif>0?"+":"")+dif+" kg</b>":"");
+  const vals=S.pesos.slice(-10),min=Math.min(...vals.map(x=>x.p)),max=Math.max(...vals.map(x=>x.p)),range=Math.max(max-min,1);
+  $("histChart").innerHTML=vals.map(x=>'<div style="height:'+(25+((x.p-min)/range)*70)+'%"><span>'+x.p+"</span></div>").join("");
+}
+function compartilhar(){
+  const total=S.feitos.length+S.protegidos.length;
+  copiarTexto("🔥 Estou no Dia "+Math.min(total+1,21)+" do Desafio 21 Dias da @leveza.na.rotina — "+total+" dias de sequência e "+xpTotal()+" XP! Um hábito por dia, sem dieta maluca. Bora fazer junto?","Progresso copiado! Cola onde quiser 📣");
+}
+function copiarTexto(texto,msg){
+  const ta=document.createElement("textarea");ta.value=texto;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast(msg);}catch(e){prompt("Copia aqui:",texto);}
+  ta.remove();
+}
+function reiniciar(){
+  if(!confirm("Zerar todo o progresso e começar do Dia 1?"))return;
+  S={nome:S.nome,foco:S.foco,feitos:[],protegidos:[],checkins:{},pesos:[],compras:[],trocas:[]};
+  diaAberto=0;salvar();render();toast("Desafio reiniciado. Dia 1, bora! 🔥");
+}
+function confete(){
+  const box=document.createElement("div");box.className="confetti";
+  const cores=["#ffd23f","#22c55e","#fff","#f59e0b"];
+  for(let i=0;i<50;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=cores[i%4];p.style.animationDelay=(Math.random()*.5)+"s";box.appendChild(p);}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3200);
+}
+document.querySelectorAll("#menu button").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("#menu button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+    document.querySelectorAll(".tabpage").forEach(p=>p.classList.remove("on"));
+    $("tab-"+btn.dataset.tab).classList.add("on");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+$("mente").textContent=MENTES[0];
+semanaCardapio(0,document.querySelector(".weekbtn"));
+renderReceitas();renderTreino();caminhada();fmtTimer();render();
+</script>
+</body>
+</html>
