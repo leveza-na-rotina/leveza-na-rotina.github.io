@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Códigos de Erro de Ar-Condicionado por Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101114; --surface:#1a1b1f; --surface-2:#232529; --text:#f4f6f4;
+  --dim:#a8b3ab; --border:#2e3138; --accent:#2dd4bf; --accent-strong:#14b8a6;
+  --on-accent:#04231d; --green:#4ade80; --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 55% at 50% -10%, rgba(45,212,191,.15), transparent 60%), var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+main{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.75rem}
+input{font:inherit}
+a{color:var(--accent)}
+.kicker{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin:0}
+h1{font-size:2.5rem;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:.5rem 0 0}
+h2{font-size:1.25rem;font-weight:900;margin:0}
+.sub{color:var(--dim);font-size:1rem;line-height:1.55;margin:.75rem 0 0;max-width:36rem}
+label.lbl{display:block;font-size:.9rem;font-weight:800;margin-top:1.5rem}
+.search{
+  margin-top:.5rem;width:100%;border:2px solid var(--accent);border-radius:1rem;
+  background:var(--surface);color:var(--text);padding:1rem;font-size:1.25rem;
+  font-weight:800;text-transform:uppercase;letter-spacing:.04em;min-height:3.5rem;
+}
+.search::placeholder{font-weight:600;text-transform:none;color:var(--dim)}
+.search:focus{outline:none;border-color:var(--accent-strong)}
+.search.soft{border-color:var(--border);font-size:1.1rem;padding:.85rem 1rem}
+.search.soft:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:.5rem 1rem;font-size:.9rem;font-weight:800;color:var(--accent)}
+.chip.dim{color:var(--dim)}
+.chip:active{background:var(--surface-2)}
+.warn{margin-top:1.25rem;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.12);
+  border-radius:1rem;padding:.85rem 1rem;font-size:.9rem;line-height:1.5}
+.warn strong{color:var(--amber);font-weight:800}
+section{margin-top:2rem}
+.grid{display:grid;gap:.5rem;margin-top:.75rem}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
+@media(min-width:640px){.brands{grid-template-columns:repeat(3,1fr)}}
+.brand{border:1px solid var(--border);background:var(--surface);border-radius:1.4rem;
+  padding:1.25rem 1rem;text-align:left}
+.brand:active{background:var(--surface-2)}
+.brand .bn{display:block;font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
+.brand .bc{display:block;margin-top:.25rem;font-size:.9rem;font-weight:700;color:var(--accent)}
+.row{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;
+  border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:.75rem 1rem}
+.row:active{background:var(--surface-2)}
+.badge{min-width:4.2rem;flex-shrink:0;border-radius:.75rem;padding:.5rem .4rem;text-align:center;
+  font-size:1.05rem;font-weight:900;letter-spacing:.03em;background:rgba(45,212,191,.16);color:var(--accent);
+  word-break:break-word}
+.badge.ok{background:rgba(34,197,94,.16);color:var(--green)}
+.row .rm{min-width:0;flex:1}
+.row .rm b{display:block;font-size:.95rem;font-weight:700;line-height:1.35}
+.row .rm span{display:block;margin-top:.15rem;font-size:.78rem;font-weight:600;color:var(--dim)}
+.row .chev{font-size:1.25rem;font-weight:900;color:var(--dim)}
+.empty{color:var(--dim);font-size:.9rem;line-height:1.6;margin-top:.5rem}
+.steps{display:grid;gap:.5rem;margin-top:.75rem;list-style:none;padding:0}
+.steps li{display:flex;gap:.75rem;border:1px solid var(--border);background:var(--surface);
+  border-radius:1rem;padding:.85rem 1rem;font-size:.95rem;line-height:1.55}
+.num{flex-shrink:0;width:1.75rem;height:1.75rem;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;font-size:.85rem;font-weight:900;background:var(--accent);color:var(--on-accent)}
+.num.plain{background:var(--surface-2);color:var(--dim)}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1.25rem;
+  font-size:.88rem;line-height:1.6;color:var(--dim)}
+footer ul{list-style:none;padding:0;margin:.5rem 0 0;display:grid;gap:.4rem}
+footer b{color:var(--text)}
+footer a{font-weight:600;text-decoration:underline dotted;text-underline-offset:2px}
+.back{border:1px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:.5rem 1rem;font-size:.9rem;font-weight:800}
+.topbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.fav{margin-left:auto}
+.fav.on{border-color:var(--amber);background:rgba(245,158,11,.16);color:var(--amber)}
+.readbox{margin-top:1.25rem;border:1px solid var(--border);background:var(--surface);
+  border-radius:1rem;padding:.85rem 1rem}
+.readbox .t{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.readbox p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
+.readbox .var{color:var(--amber);font-size:.88rem}
+.count{margin-top:.25rem;font-size:.9rem;font-weight:700;color:var(--accent)}
+.hero{margin-top:1.25rem;border:1px solid var(--border);background:var(--surface);
+  border-radius:1.6rem;padding:1.5rem 1.25rem}
+.hero .unit{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0}
+.hero .code{font-size:3.6rem;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:var(--accent);margin:.25rem 0 0;word-break:break-word}
+.hero .code.ok{color:var(--green)}
+.hero h1{font-size:1.5rem;line-height:1.2;margin-top:.75rem}
+.note{margin-top:.85rem;border-radius:.75rem;background:rgba(245,158,11,.12);padding:.6rem .8rem;
+  font-size:.88rem;font-weight:600;line-height:1.55;color:#fcd34d}
+.hint{font-size:.85rem;font-weight:700;color:var(--dim)}
+.check{display:flex;align-items:flex-start;gap:.75rem;border:1px solid var(--border);
+  background:var(--surface);border-radius:1rem;padding:.85rem 1rem;font-size:.95rem;line-height:1.55;cursor:pointer;min-height:2.75rem}
+.check input{width:1.5rem;height:1.5rem;flex-shrink:0;margin-top:.1rem;accent-color:#22c55e}
+.check.done{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.1)}
+.check.done span{color:var(--dim);text-decoration:line-through}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.tool{border:1px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:.5rem 1rem;font-size:.88rem;font-weight:700}
+.stop{margin-top:1.75rem;border:1px solid rgba(245,158,11,.5);background:rgba(245,158,11,.1);
+  border-radius:1.4rem;padding:1rem 1.25rem}
+.stop h2{color:var(--amber)}
+.stop p{margin:.5rem 0 0;font-size:.95rem;line-height:1.6}
+.copy{margin-top:1.5rem;width:100%;border-radius:1rem;background:var(--accent);color:var(--on-accent);
+  padding:1rem;font-size:1rem;font-weight:900;min-height:3.5rem}
+.copy:active{background:var(--accent-strong)}
+.src{margin-top:1.5rem;font-size:.88rem;color:var(--dim);line-height:1.6}
+.src a{font-weight:600;text-decoration:underline dotted;text-underline-offset:2px}
+.cause-main{color:var(--accent);font-weight:800}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const FAMILY_GUIDES = {
+  comunicacao: {
+    causes: [
+      "Cabo de interligação frouxo, oxidado, rompido ou ligado nos bornes errados — a causa nº 1, principalmente logo após instalação ou queda de energia",
+      "Emenda malfeita no cabo de sinal ou cabo fora do padrão gerando interferência",
+      "Falta de alimentação na condensadora (disjuntor, borne solto) — sem energia, ela não responde",
+      "Placa da evaporadora ou da condensadora com defeito (só suspeite depois de testar cabo e alimentação)",
+    ],
+    checks: [
+      "Desligue no disjuntor, espere 5 minutos e religue uma vez — oscilação de energia gera esse código",
+      "Confira a sequência e o aperto dos bornes nas duas unidades (L, N e sinal na mesma ordem)",
+      "Teste a continuidade do cabo de interligação com o multímetro, fio por fio",
+      "Meça a tensão chegando na condensadora e confirme o aterramento",
+      "Se o cabo estiver íntegro e houver alimentação, aí sim investigue as placas",
+    ],
+    tools: ["Multímetro (continuidade e tensão)", "Chave de fenda/Phillips isolada", "Alicate amperímetro"],
+    stop: "Pare se houver cheiro de queimado, trilha estourada na placa ou se o aparelho estiver na garantia — placa trocada fora da autorizada pode cancelar a garantia. Não condene placa sem testar o cabo antes.",
+  },
+  sensor: {
+    causes: [
+      "Conector do sensor solto, oxidado ou com mau contato — mais comum que o sensor queimado",
+      "Sensor (termistor NTC) aberto, em curto ou descalibrado",
+      "Chicote do sensor rompido, prensado ou ressecado (na externa, sol e maresia aceleram)",
+      "Placa lendo o sensor errado (raro — só depois de medir o sensor)",
+    ],
+    checks: [
+      "Desligue a energia, acesse o sensor indicado e confira o conector: encaixe, oxidação, fio solto",
+      "Meça a resistência do sensor com o multímetro e compare com a tabela do manual na temperatura do momento (NTC muda com a temperatura)",
+      "Aqueça levemente o sensor com a mão e veja se a resistência varia de forma coerente",
+      "Sensor medindo certo e código voltando = investigue chicote e placa, nessa ordem",
+    ],
+    tools: ["Multímetro (resistência Ω)", "Termômetro ou tabela NTC do manual"],
+    stop: "Não troque sensor sem medir — leitura isolada não condena peça. Se o aparelho está na garantia e o sensor fica dentro da unidade selada, chame a autorizada.",
+  },
+  "ventilador-interno": {
+    causes: [
+      "Turbina travada ou pesada por sujeira acumulada",
+      "Conector do motor frouxo ou oxidado",
+      "Motor do ventilador com defeito (rolamento, enrolamento ou sensor de rotação)",
+      "Placa da evaporadora não comandando o motor",
+    ],
+    checks: [
+      "Com a energia desligada, gire a turbina com a mão: tem que girar livre, sem raspar",
+      "Limpe filtro e turbina se houver sujeira — fluxo fraco também dispara proteção",
+      "Confira conector e chicote do motor",
+      "Religue e observe: o motor tenta partir? Faz ruído? Não gira nada?",
+      "Meça a alimentação que chega ao motor antes de condenar motor ou placa",
+    ],
+    tools: ["Multímetro", "Lanterna", "Escova/pincel para limpeza"],
+    stop: "Não force a turbina com o aparelho ligado. Motor BLDC e placa são peças caras: se medir alimentação correta e o motor não responder, pare e orce a peça certa — ou chame a autorizada se estiver na garantia.",
+  },
+  "ventilador-externo": {
+    causes: [
+      "Hélice travada por sujeira, galho, ninho ou objeto encostando",
+      "Conector do motor oxidado ou frouxo (ambiente externo)",
+      "Motor do ventilador da condensadora com defeito",
+      "Placa externa não comandando o motor",
+    ],
+    checks: [
+      "Energia desligada: gire a hélice com a mão e retire qualquer obstrução",
+      "Limpe a serpentina externa — sujeira força o motor e esquenta o sistema",
+      "Confira conector e chicote do motor",
+      "Religue e observe se o ventilador parte junto com o compressor",
+      "Meça a tensão no conector do motor antes de condenar peça",
+    ],
+    tools: ["Multímetro", "Escova para serpentina", "Lanterna"],
+    stop: "Ventilador externo parado esquenta o compressor rápido: não deixe o aparelho trabalhando assim. Se houver garantia, não abra a caixa elétrica da condensadora.",
+  },
+  ipm: {
+    causes: [
+      "Condensadora suja ou sem ventilação superaquecendo o módulo IPM",
+      "Tensão da rede fora da faixa ou oscilando",
+      "Conexões do compressor frouxas ou oxidadas",
+      "Pasta térmica do dissipador ressecada",
+      "Módulo IPM ou placa externa com defeito (depois de excluir o resto)",
+    ],
+    checks: [
+      "Limpe a serpentina externa e garanta espaço livre ao redor da condensadora",
+      "Meça a tensão da rede nos bornes, com o aparelho tentando partir",
+      "Confira aperto e oxidação dos terminais do compressor e do módulo",
+      "Observe se o ventilador externo gira — sem ele, o IPM esquenta e protege",
+      "Código voltando na hora, mesmo frio e limpo, aponta para placa/módulo",
+    ],
+    tools: ["Multímetro", "Alicate amperímetro", "Escova para serpentina"],
+    stop: "IPM é proteção de potência: não fique religando várias vezes seguidas, isso pode queimar a placa de vez. Placa inverter é cara e, na garantia, é serviço da autorizada.",
+  },
+  tensao: {
+    causes: [
+      "Tensão da rede alta ou baixa demais no momento (queda, pico, rede sobrecarregada)",
+      "Circuito sem disjuntor dedicado, fio fino ou borne frouxo derrubando a tensão na partida",
+      "Falta de aterramento ou neutro com problema",
+      "Placa detectando tensão errada (raro)",
+    ],
+    checks: [
+      "Meça a tensão nos bornes do aparelho parado e tentando partir — anote os dois valores",
+      "Confira disjuntor dedicado, bitola do fio e aperto de todos os bornes",
+      "Pergunte se houve queda de energia ou se outros aparelhos da casa também falharam",
+      "Se a rede estiver fora da faixa do manual, o problema é da instalação/concessionária, não do ar",
+    ],
+    tools: ["Multímetro (tensão AC)", "Alicate amperímetro"],
+    stop: "Não ligue o aparelho em tensão fora da faixa do manual para \"testar\" — é assim que placa queima. Tensão errada recorrente é serviço de eletricista antes de trocar qualquer peça do ar.",
+  },
+  refrigerante: {
+    causes: [
+      "Vazamento de gás (flange, válvula de serviço, serpentina corroída) — causa mais comum em aparelho que já gelou bem",
+      "Registro de serviço fechado ou parcialmente fechado após instalação/manutenção",
+      "Tubo dobrado ou obstruído estrangulando o fluxo",
+      "Sensor lendo errado e simulando falta de gás (confira antes de abrir o circuito)",
+    ],
+    checks: [
+      "Confira se os registros de serviço estão totalmente abertos",
+      "Procure óleo nas flanges e conexões — óleo marca o ponto do vazamento",
+      "Meça pressões com o manifold e compare com a tabela do fluido (R32/R410A) e a temperatura ambiente",
+      "Meça superaquecimento/sub-resfriamento antes de falar em completar gás",
+      "Achou vazamento: corrija, faça vácuo e recarregue por peso, conforme a plaqueta",
+    ],
+    tools: ["Manifold/manômetro do fluido certo", "Detector de vazamento ou espuma", "Bomba de vácuo", "Balança para recarga por peso"],
+    stop: "Nunca complete gás sem achar o vazamento — o problema volta em semanas e o cliente paga duas vezes. Circuito frigorífico é para profissional habilitado; na garantia, vazamento é da autorizada.",
+  },
+  "pressao-alta": {
+    causes: [
+      "Condensadora suja ou sem espaço para respirar — a causa mais comum",
+      "Ventilador externo fraco, parado ou girando devagar",
+      "Excesso de carga de gás",
+      "Temperatura externa acima da faixa de operação",
+      "Obstrução no circuito (tubo dobrado, filtro secador entupido)",
+    ],
+    checks: [
+      "Limpe a serpentina externa e libere o entorno da condensadora",
+      "Confirme que o ventilador externo gira na velocidade certa",
+      "Meça a pressão de alta com o manifold e compare com a tabela do fluido",
+      "Confira se alguém completou gás recentemente sem pesar a carga",
+    ],
+    tools: ["Manifold/manômetro", "Escova para serpentina", "Termômetro"],
+    stop: "Alta pressão força o compressor: não deixe trabalhando assim. Se limpar e ventilar não resolver, é circuito frigorífico — profissional habilitado ou autorizada na garantia.",
+  },
+  congelamento: {
+    causes: [
+      "Filtro sujo ou fluxo de ar interno fraco — causa nº 1",
+      "Turbina suja ou ventilador interno fraco",
+      "Baixa carga de gás por vazamento",
+      "Sensor da serpentina fora do lugar ou descalibrado",
+      "Temperatura programada baixa demais para o ambiente",
+    ],
+    checks: [
+      "Limpe os filtros e confira o fluxo de ar na saída da evaporadora",
+      "Veja se há gelo na serpentina/tubulação e deixe descongelar com o aparelho desligado",
+      "Confira a turbina: sujeira nela derruba o fluxo",
+      "Fluxo normal e congelando de novo = meça pressões e procure vazamento",
+    ],
+    tools: ["Lanterna", "Manifold/manômetro (se suspeitar de gás)", "Termômetro"],
+    stop: "Não quebre gelo com ferramenta nem ligue no quente para derreter à força. Congelamento repetido com filtro limpo é sinal de gás/circuito: pare e investigue com manifold.",
+  },
+  descarga: {
+    causes: [
+      "Baixa carga de gás por vazamento — o compressor trabalha quente",
+      "Condensadora suja ou ventilador externo fraco",
+      "Registro parcialmente fechado ou tubo estrangulado",
+      "Sensor de descarga descalibrado ou fora do alojamento",
+    ],
+    checks: [
+      "Limpe a condensadora e confirme o ventilador externo",
+      "Confira registros totalmente abertos e tubulação sem dobra",
+      "Meça pressões e superaquecimento com o manifold",
+      "Meça a resistência do sensor de descarga e compare com o manual",
+      "Procure óleo nas conexões: sinal de vazamento",
+    ],
+    tools: ["Manifold/manômetro", "Multímetro", "Detector de vazamento ou espuma"],
+    stop: "Descarga quente demais cozinha o óleo e mata o compressor. Não insista religando: ache a causa (geralmente gás) antes de voltar a operar. Na garantia, chame a autorizada.",
+  },
+  compressor: {
+    causes: [
+      "Tensão baixa na partida ou borne do compressor frouxo/oxidado",
+      "Registro de serviço fechado travando a partida",
+      "Placa inverter/IPM não acionando o compressor",
+      "Compressor travado mecanicamente (depois de excluir elétrica e placa)",
+    ],
+    checks: [
+      "Confira registros abertos e tensão nos bornes na tentativa de partida",
+      "Inspecione terminais do compressor: aperto, oxidação, fio queimado",
+      "Meça a resistência dos enrolamentos (U-V-W) — valores devem ser próximos entre si, conforme o manual",
+      "Meça isolamento dos enrolamentos para a carcaça",
+      "Elétrica íntegra e compressor não parte = placa inverter ou compressor, nessa ordem de teste",
+    ],
+    tools: ["Multímetro (resistência e isolamento)", "Alicate amperímetro"],
+    stop: "Compressor é a peça mais cara do aparelho. Não condene sem medir enrolamento e placa — e, na garantia, partida de compressor é serviço exclusivo da autorizada.",
+  },
+  placa: {
+    causes: [
+      "Oscilação/píco de energia travando ou danificando a placa",
+      "Conector frouxo, oxidado ou chicote com mau contato",
+      "Umidade, inseto ou sujeira na placa",
+      "Placa com defeito real (componente queimado, trilha rompida)",
+    ],
+    checks: [
+      "Desligue no disjuntor por 5–10 minutos e religue uma vez",
+      "Inspecione a placa: cheiro de queimado, componente estufado, oxidação, inseto",
+      "Reencaixe os conectores com a energia desligada",
+      "Meça a alimentação que chega na placa antes de condená-la",
+    ],
+    tools: ["Multímetro", "Lanterna"],
+    stop: "Placa original é cara e específica do modelo. Se houver marca de queimado ou o aparelho estiver na garantia, pare e chame a autorizada — placa universal pode cancelar a garantia.",
+  },
+  eeprom: {
+    causes: [
+      "Oscilação de energia corrompendo a leitura da memória",
+      "Placa trocada sem a configuração/jumper do modelo",
+      "Memória EEPROM ou placa principal com defeito",
+    ],
+    checks: [
+      "Desligue no disjuntor por 5–10 minutos e religue",
+      "Confira jumper/dip de capacidade se a placa foi trocada recentemente",
+      "Confira conectores e alimentação da placa",
+      "Voltando sempre: é placa/memória — anote modelo completo da plaqueta para orçar a peça certa",
+    ],
+    tools: ["Multímetro", "Foto da plaqueta do modelo"],
+    stop: "EEPROM não se \"reseta\" na mão. Na garantia, é troca de placa pela autorizada; fora dela, só troque pela placa exata do modelo.",
+  },
+  dreno: {
+    causes: [
+      "Dreno entupido com sujeira/limo — causa mais comum",
+      "Mangueira de dreno dobrada, sem caimento ou com a ponta mergulhada",
+      "Bomba de dreno travada ou queimada (cassete/piso-teto)",
+      "Boia do nível travada ou sensor com defeito",
+    ],
+    checks: [
+      "Confira caimento e desobstrua a mangueira de dreno",
+      "Limpe bandeja e saída do dreno",
+      "Em cassete: teste a bomba de dreno e a boia",
+      "Despeje água na bandeja e veja se escoa livre",
+    ],
+    tools: ["Soprador ou bomba manual de dreno", "Lanterna", "Balde"],
+    stop: "Água transbordando perto de placa elétrica: desligue antes de mexer. Bomba de dreno queimada na garantia é da autorizada.",
+  },
+  valvula: {
+    causes: [
+      "Bobina da válvula de 4 vias queimada ou sem alimentação",
+      "Válvula travada mecanicamente",
+      "Conector da bobina frouxo/oxidado",
+      "Placa não comandando a válvula",
+    ],
+    checks: [
+      "Confira se o código aparece só no quente ou só no frio",
+      "Meça a resistência da bobina e a tensão que chega nela",
+      "Confira conector e chicote da válvula",
+      "Bobina boa e sem comando = placa; com comando e sem comutar = válvula",
+    ],
+    tools: ["Multímetro", "Manifold (pressões no quente/frio)"],
+    stop: "Trocar válvula de 4 vias abre o circuito frigorífico inteiro: recolhimento, solda, vácuo e recarga. É serviço pesado — na garantia, só autorizada.",
+  },
+  sobrecorrente: {
+    causes: [
+      "Condensadora suja/sem ventilação forçando o compressor",
+      "Tensão da rede fora da faixa",
+      "Excesso de gás ou alta pressão no sistema",
+      "Compressor pesado/travando",
+      "Placa/IPM com defeito",
+    ],
+    checks: [
+      "Limpe a condensadora e libere o entorno",
+      "Meça tensão da rede e corrente com o alicate amperímetro, comparando com a plaqueta",
+      "Meça pressões com o manifold",
+      "Corrente alta com pressão normal aponta para compressor/placa",
+    ],
+    tools: ["Alicate amperímetro", "Multímetro", "Manifold/manômetro"],
+    stop: "Sobrecorrente repetida queima placa e compressor. Não troque disjuntor por um maior para \"parar de desarmar\" — ache a causa ou chame a autorizada.",
+  },
+  config: {
+    causes: [
+      "Evaporadora e condensadora de modelos/capacidades incompatíveis",
+      "Jumper/dip switch de capacidade faltando ou errado após troca de placa",
+      "Placa trocada por outra versão",
+      "Endereçamento errado em multi-split",
+    ],
+    checks: [
+      "Compare modelo e capacidade nas plaquetas das duas unidades",
+      "Confira jumper/dip de capacidade conforme o manual do modelo",
+      "Em multi-split, confira o endereçamento de cada evaporadora",
+      "Apareceu após troca de peça? Revise o que foi trocado primeiro",
+    ],
+    tools: ["Foto das plaquetas", "Manual do modelo"],
+    stop: "Não force funcionamento com unidades incompatíveis. Se foi instalação nova, quem vendeu/instalou resolve; na garantia, a autorizada confirma a combinação.",
+  },
+  "nao-defeito": {
+    causes: [
+      "É um estado normal de funcionamento (degelo, filtro, modo especial), não uma falha",
+      "Filtro sujo pedindo limpeza, quando é lembrete de filtro",
+      "Modo especial ativado sem querer pelo controle",
+    ],
+    checks: [
+      "Aguarde alguns minutos: degelo termina sozinho e o aparelho volta a gelar/esquentar",
+      "Se for lembrete de filtro, limpe os filtros e resete o aviso conforme o manual",
+      "Se for modo especial, saia dele pela sequência de teclas do manual",
+      "Só vira problema se não sair desse estado ou vier acompanhado de outro código",
+    ],
+    tools: ["Controle remoto", "Manual do modelo"],
+    stop: "Não há o que consertar. Se o estado durar muito além do normal (ex.: degelo por mais de 15–20 min) ou repetir sem parar, aí sim investigue como falha.",
+  },
+};
+
+const c = (code, meaning, family, unit, note, aliases) => ({ code, meaning, family, unit, note, aliases });
+
+const BRANDS = [
+  {
+    id: "lg",
+    name: "LG",
+    howToRead:
+      "O código aparece no display da evaporadora como CH + número. Sem display, conte as piscadas dos LEDs: um LED marca a unidade e o outro a dezena. Regra geral: CH01–CH12 é unidade interna, CH21 em diante é externa — CH05 e CH53 são comunicação.",
+    variation: "Códigos CH valem para a linha split inverter residencial; modelos e gerações podem variar. Confirme no manual do modelo da plaqueta.",
+    sourceLabel: "Tabela LG Split Inverter (CentralAr), conferida com manuais de serviço LG",
+    sourceUrl: "https://blog.centralar.com.br/codigos-de-erro-do-split-inverter-lg/",
+    codes: [
+      c("CH05", "Falha de comunicação entre evaporadora e condensadora", "comunicacao", "Sistema", "É o código LG mais comum em campo, muito após queda de energia ou instalação nova."),
+      c("CH01", "Sensor de temperatura do ar ambiente (retorno) aberto ou em curto", "sensor", "Interna"),
+      c("CH02", "Sensor de entrada da tubulação da evaporadora aberto ou em curto", "sensor", "Interna"),
+      c("CH06", "Sensor do tubo de saída da evaporadora com defeito ou desconectado", "sensor", "Interna"),
+      c("CH10", "Motor BLDC do ventilador interno travado ou sem resposta", "ventilador-interno", "Interna"),
+      c("CH12", "Sensor do tubo médio da evaporadora aberto ou em curto", "sensor", "Interna"),
+      c("CH38", "Baixa pressão do refrigerante — provável falta de gás/vazamento", "refrigerante", "Externa", "Aparelho gelando pouco e desligando: procure o vazamento antes de recarregar."),
+      c("CH53", "Falha de comunicação vista pela unidade externa", "comunicacao", "Sistema", "É o outro lado do CH05: mesmo problema, reportado pela condensadora."),
+      c("CH21", "Pico de corrente DC no compressor (proteção do IPM)", "ipm", "Externa"),
+      c("CH22", "Corrente excessiva no compressor", "sobrecorrente", "Externa"),
+      c("CH23", "Tensão DC do barramento baixa", "tensao", "Externa"),
+      c("CH25", "Tensão AC de alimentação alta ou baixa", "tensao", "Externa"),
+      c("CH26", "Erro de ligação/acionamento do compressor DC", "compressor", "Externa"),
+      c("CH32", "Temperatura alta no tubo de descarga do compressor", "descarga", "Externa"),
+      c("CH41", "Sensor do tubo de descarga com defeito", "sensor", "Externa"),
+      c("CH44", "Sensor de temperatura do ar externo com defeito", "sensor", "Externa"),
+      c("CH45", "Sensor do tubo da condensadora com defeito", "sensor", "Externa"),
+      c("CH46", "Sensor de sucção com defeito", "sensor", "Externa"),
+      c("CH61", "Temperatura alta na condensadora (serpentina quente demais)", "pressao-alta", "Externa"),
+      c("CH62", "Superaquecimento do dissipador da placa externa", "ipm", "Externa"),
+      c("CH67", "Falha no ventilador da condensadora", "ventilador-externo", "Externa"),
+    ],
+  },
+  {
+    id: "samsung",
+    name: "Samsung",
+    howToRead:
+      "Samsung usa letra + 3 números (E101, E422…). Display pequeno mostra em duas metades alternando: \"C4\" depois \"22\" é E422. A letra inicial pode ser E ou C conforme o ano — o número é que identifica a falha.",
+    variation: "A letra inicial (E/C) varia por ano/modelo. Confirme no manual do modelo da plaqueta.",
+    sourceLabel: "Manual de instalação Samsung (download oficial) e guias baseados em manuais Samsung",
+    sourceUrl:
+      "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_BR&OriginYN=N&ModelType=N&ModelName=AJ009NB1DCH%2FAZ&CttFileID=7016792&CDCttType=UM&VPath=UM%2F201804%2F20180402101121054%2FFJM_WF_1WAY_LATAM_IM_PT_DB68-07602A-00_171206-1.pdf",
+    codes: [
+      c("E101", "Sem comunicação entre unidade interna e externa", "comunicacao", "Sistema", "Também aparece como C101 ou \"E1\" + \"01\" no display.", ["C101"]),
+      c("E102", "Erro de comunicação recebido da unidade externa", "comunicacao", "Sistema", undefined, ["C102"]),
+      c("E121", "Sensor de temperatura ambiente interno aberto ou em curto", "sensor", "Interna", undefined, ["C121"]),
+      c("E122", "Sensor da serpentina da evaporadora (Eva-in) aberto ou em curto", "sensor", "Interna", undefined, ["C122"]),
+      c("E123", "Sensor de saída da serpentina da evaporadora (Eva-out) aberto ou em curto", "sensor", "Interna", undefined, ["C123"]),
+      c("E154", "Motor do ventilador interno não atingiu a rotação", "ventilador-interno", "Interna", "Também aparece como C154 ou \"C1\" + \"54\".", ["C154"]),
+      c("E162", "Erro de memória EEPROM da unidade interna", "eeprom", "Interna"),
+      c("E201", "Falha de rastreamento/comunicação — número de unidades não confere", "comunicacao", "Sistema", "Em multi-split, confira a configuração da quantidade de evaporadoras na condensadora."),
+      c("E202", "Erro de comunicação após o rastreamento inicial", "comunicacao", "Sistema"),
+      c("E221", "Sensor de temperatura do ar externo aberto ou em curto", "sensor", "Externa"),
+      c("E237", "Sensor de temperatura do condensador aberto ou em curto", "sensor", "Externa"),
+      c("E251", "Sensor de temperatura de descarga do compressor aberto ou em curto", "sensor", "Externa"),
+      c("E416", "Compressor parou por superaquecimento da descarga", "descarga", "Externa"),
+      c("E422", "Fluxo de refrigerante bloqueado — válvula, tubo dobrado ou vazamento", "refrigerante", "Sistema", "Manual Samsung: confira registros abertos, tubo sem dobra e vazamento. Instalação nova = registro fechado; aparelho antigo = vazamento.", ["C422"]),
+      c("E458", "Erro no motor do ventilador da unidade externa", "ventilador-externo", "Externa"),
+      c("E461", "Falha na partida do compressor inverter", "compressor", "Externa"),
+      c("E462", "Sobrecorrente total / do circuito PFC", "sobrecorrente", "Externa"),
+      c("E464", "Sobrecorrente do módulo de potência (IPM)", "ipm", "Externa"),
+      c("E554", "Vazamento de gás / falta de refrigerante detectada", "refrigerante", "Sistema", undefined, ["C554"]),
+      c("CF", "Lembrete de limpeza do filtro — não é defeito", "nao-defeito", "Interna"),
+      c("dF", "Degelo no modo aquecimento — não é defeito", "nao-defeito", "Sistema", "Dura alguns minutos e volta sozinho."),
+    ],
+  },
+  {
+    id: "midea",
+    name: "Midea",
+    howToRead:
+      "O código de 2 caracteres aparece no display da evaporadora. E = falhas internas/comunicação, P = proteções da condensadora. Linhas recentes usam códigos de 4 caracteres (EH00, EL01, PC00…) equivalentes aos de 2.",
+    variation: "ATENÇÃO: a numeração E muda entre séries Midea (R, antigas, cassete, multi). E5 e P2 são os que mais variam — confirme a série/modelo no manual antes de agir.",
+    sourceLabel: "Manual do Módulo de Teste Inverter Midea Carrier e manual de serviço Midea",
+    sourceUrl: "https://pt.scribd.com/document/697493727/Mu-Modulo-Teste-Inverter",
+    codes: [
+      c("E1", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema", "Em linhas recentes pode aparecer como EL01."),
+      c("E0", "Erro de parâmetro na memória EEPROM da unidade interna", "eeprom", "Interna", "Em linhas recentes: EH00/EH0A."),
+      c("E2", "Erro do sinal de tensão (zero-crossing) da placa interna", "placa", "Interna", "Não confunda com tabelas simplificadas que chamam E2 de sensor — no manual Midea é sinal de tensão/placa."),
+      c("E3", "Ventilador da evaporadora com velocidade fora de controle", "ventilador-interno", "Interna", "Em linhas recentes: EH03."),
+      c("E5", "Sensor de temperatura da unidade externa (série R) — varia por linha", "sensor", "Externa", "Varia muito: em algumas linhas aparece com subcódigos E50–E55 (EEPROM externa, sensores T3/T4, descarga, sucção). Confirme a série no manual."),
+      c("E6", "Sensor de temperatura do ambiente interno com falha", "sensor", "Interna"),
+      c("E7", "Ventilador da condensadora com velocidade fora de controle", "ventilador-externo", "Externa"),
+      c("EC", "Possível vazamento ou falta de gás refrigerante", "refrigerante", "Sistema", "Comum nas linhas recentes; procure o vazamento antes de recarregar."),
+      c("P0", "Proteção do módulo IPM da unidade externa", "ipm", "Externa", "Em linhas recentes: PC00."),
+      c("P1", "Proteção de tensão alta ou baixa da rede", "tensao", "Externa", "Em linhas recentes: PC01. Em multi-split antigo, P1 pode ser alta pressão — confirme a linha."),
+      c("P2", "Proteção por temperatura alta do topo do compressor — varia por linha", "descarga", "Externa", "Em multi-split pode indicar alta/baixa pressão. Confirme no manual do modelo."),
+      c("P4", "Falha de acionamento/partida do compressor inverter", "compressor", "Externa"),
+      c("F0", "Proteção por sobrecorrente", "sobrecorrente", "Externa", "Numeração F varia por série; confirme no manual."),
+      c("F5", "Ventilador da unidade externa fora de controle", "ventilador-externo", "Externa", "Numeração F varia por série; confirme no manual."),
+    ],
+  },
+  {
+    id: "gree",
+    name: "Gree",
+    howToRead:
+      "Código de 2 caracteres no display da evaporadora. E = proteções do sistema e comunicação (E6), F = sensores, H = compressor/módulo e ventilador interno (H6). H1 é degelo, não defeito.",
+    variation: "Tabela das linhas hi-wall Eco Garden/Inverter e G-Max. Outras linhas Gree (piso-teto U-Match etc.) mudam alguns códigos — confirme o modelo.",
+    sourceLabel: "Tabela Gree hi-wall Eco Garden/Inverter e manual G-Max Gree Brasil",
+    sourceUrl: "https://blog.centralar.com.br/principais-codigos-de-erro-do-ar-condicionado-gree/?replytocom=257",
+    codes: [
+      c("E6", "Falha de comunicação entre evaporadora e condensadora", "comunicacao", "Sistema"),
+      c("E1", "Proteção por alta pressão do refrigerante", "pressao-alta", "Sistema"),
+      c("E2", "Proteção anti-congelamento da unidade interna", "congelamento", "Interna"),
+      c("E3", "Proteção por baixa pressão do refrigerante", "refrigerante", "Sistema"),
+      c("E4", "Proteção por alta temperatura de descarga do compressor", "descarga", "Externa"),
+      c("E5", "Proteção por alta corrente (sobrecorrente)", "sobrecorrente", "Sistema"),
+      c("E8", "Proteção por alta temperatura na unidade externa", "pressao-alta", "Externa", "No piso-teto U-Match, E8 é temperatura do motor interno — confirme a linha."),
+      c("F0", "Baixa carga de gás com congelamento da serpentina", "refrigerante", "Sistema"),
+      c("F1", "Sensor de temperatura ambiente interno aberto ou em curto", "sensor", "Interna"),
+      c("F2", "Sensor da serpentina da evaporadora aberto ou em curto", "sensor", "Interna"),
+      c("F3", "Sensor de temperatura ambiente externo aberto ou em curto", "sensor", "Externa"),
+      c("F4", "Sensor de temperatura do condensador aberto ou em curto", "sensor", "Externa"),
+      c("F5", "Sensor do tubo de descarga aberto ou em curto", "sensor", "Externa"),
+      c("H1", "Degelo automático em andamento — não é defeito", "nao-defeito", "Sistema"),
+      c("H3", "Proteção de sobrecarga do compressor", "sobrecorrente", "Externa"),
+      c("H5", "Proteção do módulo IPM", "ipm", "Externa"),
+      c("H6", "Motor do ventilador interno sem resposta para a placa", "ventilador-interno", "Interna"),
+      c("H7", "Falha no arranque do compressor", "compressor", "Externa"),
+      c("C5", "Jumper da placa faltando ou com problema", "config", "Interna", "Comum após troca de placa."),
+      c("EE", "Erro de carregamento da memória EEPROM", "eeprom", "Sistema"),
+      c("L3", "Motor do ventilador DC externo com mau funcionamento", "ventilador-externo", "Externa"),
+      c("U7", "Falha na válvula reversora de 4 vias", "valvula", "Externa"),
+    ],
+  },
+  {
+    id: "daikin",
+    name: "Daikin",
+    howToRead:
+      "O LED da evaporadora pisca indicando falha. Para ler o código: aponte o controle, segure CANCELA por 5s até \"00\" piscar, aperte CANCELA repetido até ouvir bipe contínuo — esse é o código. 00 = normal. A/C = interna, E/F/H/J = externa, U = sistema.",
+    variation: "Códigos de split residencial Daikin; linhas comerciais/VRV têm códigos a mais. Confirme no manual do modelo.",
+    sourceLabel: "Manual de operação oficial Daikin (PT) e tabela de códigos Daikin",
+    sourceUrl:
+      "https://www.daikin.pt/content/dam/document-library/operation-manuals/ac/split/ftxc-a/BRC52A61,62,63_R08019045813A_Operation%20manuals_Portuguese.pdf",
+    codes: [
+      c("U4", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema"),
+      c("U0", "Falta de fluido refrigerante (gás) no circuito", "refrigerante", "Sistema", "Não complete sem achar o vazamento."),
+      c("U2", "Tensão da rede fora da faixa / instabilidade elétrica", "tensao", "Sistema"),
+      c("UA", "Combinação incompatível entre unidade interna e externa", "config", "Sistema"),
+      c("00", "Funcionamento normal, sem falha registrada", "nao-defeito", "Sistema"),
+      c("A1", "Anomalia na placa eletrônica da unidade interna", "placa", "Interna"),
+      c("A5", "Proteção anti-congelamento (frio) ou alta pressão (quente)", "congelamento", "Interna", "Filtro sujo é a causa mais comum."),
+      c("A6", "Motor do ventilador interno travado ou sobrecarregado", "ventilador-interno", "Interna"),
+      c("C4", "Sensor de temperatura da serpentina interna com defeito", "sensor", "Interna"),
+      c("C9", "Sensor de temperatura do ar de retorno com defeito", "sensor", "Interna"),
+      c("E1", "Defeito na placa eletrônica da unidade externa", "placa", "Externa"),
+      c("E5", "Sobrecarga do compressor inverter", "sobrecorrente", "Externa"),
+      c("E6", "Falha na partida / compressor travado", "compressor", "Externa", "Confira registro de serviço fechado em instalação nova."),
+      c("E7", "Motor do ventilador da unidade externa com avaria", "ventilador-externo", "Externa"),
+      c("E8", "Sobrecarga de corrente do compressor inverter", "sobrecorrente", "Externa"),
+      c("EA", "Erro na válvula de reversão (4 vias)", "valvula", "Externa"),
+      c("F3", "Temperatura alta no tubo de descarga", "descarga", "Externa", "Sinal clássico de baixa carga de gás."),
+      c("F6", "Pressão alta anormal no resfriamento", "pressao-alta", "Externa"),
+      c("H9", "Sensor de temperatura do ar externo com defeito", "sensor", "Externa"),
+      c("J3", "Sensor de temperatura do tubo de descarga com defeito", "sensor", "Externa"),
+      c("L5", "Sobrecorrente instantânea no circuito inverter", "ipm", "Externa"),
+    ],
+  },
+  {
+    id: "fujitsu",
+    name: "Fujitsu",
+    howToRead:
+      "Fujitsu mostra o código pelas lâmpadas: OPERATION (verde) pisca o 1º dígito, TIMER (laranja) o 2º, e ECONOMY pisca rápido indicando falha. 10 piscadas = letra A, 15 = U. Ex.: OPERATION 1x + TIMER 1x = código 11. Conte o padrão 2 vezes antes de anotar.",
+    variation: "Tabela Fujitsu General de splits de parede; nem todo código vale para todo modelo. Confirme no manual do modelo.",
+    sourceLabel: "Manuais de instalação Fujitsu General (tabela de códigos por lâmpadas)",
+    sourceUrl: "https://www.lecompany.co.uk/blog/fujitsu-air-conditioner-error-codes-what-they-mean-and-what-to-do",
+    codes: [
+      c("11", "Erro de comunicação serial entre unidade interna e externa", "comunicacao", "Sistema", "OPERATION 1x + TIMER 1x."),
+      c("12", "Erro de comunicação do controle com fio", "comunicacao", "Interna", "OPERATION 1x + TIMER 2x."),
+      c("23", "Erro de combinação entre unidade interna e externa", "config", "Sistema", "OPERATION 2x + TIMER 3x."),
+      c("32", "Erro de memória/modelo (EEPROM) da placa interna", "eeprom", "Interna", "OPERATION 3x + TIMER 2x."),
+      c("41", "Sensor de temperatura ambiente com erro", "sensor", "Interna", "OPERATION 4x + TIMER 1x."),
+      c("42", "Sensor da serpentina interna (meio) com erro", "sensor", "Interna", "OPERATION 4x + TIMER 2x."),
+      c("51", "Motor do ventilador interno com erro", "ventilador-interno", "Interna", "OPERATION 5x + TIMER 1x."),
+      c("53", "Erro da bomba de dreno", "dreno", "Interna", "OPERATION 5x + TIMER 3x. Mais comum em cassete/duto."),
+      c("5U", "Erro geral da unidade interna", "placa", "Interna", "OPERATION 5x + TIMER 15x."),
+      c("62", "Erro de memória/comunicação da placa externa", "placa", "Externa", "OPERATION 6x + TIMER 2x."),
+      c("63", "Erro do inverter", "ipm", "Externa", "OPERATION 6x + TIMER 3x."),
+      c("64", "Erro do circuito PFC / filtro ativo", "tensao", "Externa", "OPERATION 6x + TIMER 4x."),
+      c("71", "Sensor de temperatura de descarga com erro", "sensor", "Externa", "OPERATION 7x + TIMER 1x."),
+      c("72", "Sensor de temperatura do compressor com erro", "sensor", "Externa", "OPERATION 7x + TIMER 2x."),
+      c("74", "Sensor de temperatura do ar externo com erro", "sensor", "Externa", "OPERATION 7x + TIMER 4x."),
+      c("94", "Detecção de trip (proteção de corrente)", "sobrecorrente", "Externa", "OPERATION 9x + TIMER 4x."),
+      c("95", "Erro de posição do rotor do compressor (parada permanente)", "compressor", "Externa", "OPERATION 9x + TIMER 5x."),
+      c("97", "Motor do ventilador externo com erro", "ventilador-externo", "Externa", "OPERATION 9x + TIMER 7x."),
+      c("99", "Erro na válvula de 4 vias", "valvula", "Externa", "OPERATION 9x + TIMER 9x."),
+      c("A1", "Temperatura de descarga alta demais", "descarga", "Externa", "OPERATION 10x + TIMER 1x. Geralmente gás baixo, condensadora suja ou ventilador externo parado."),
+      c("A3", "Temperatura do compressor alta demais", "descarga", "Externa", "OPERATION 10x + TIMER 3x."),
+      c("A4", "Erro de alta pressão", "pressao-alta", "Externa", "OPERATION 10x + TIMER 4x."),
+    ],
+  },
+  {
+    id: "elgin",
+    name: "Elgin",
+    howToRead:
+      "Código de 2 caracteres no display da evaporadora. E = sensores/comunicação, F = módulo/compressor, P = proteções, L = acionamento do compressor. H1 e CC são modo especial do controle, não defeito.",
+    variation: "Tabela do manual Split High Wall Elgin (HJFC/HJQC R-32, Eco Inverter). Outras linhas Elgin mudam o significado do mesmo código (ex.: Eco Dream) — confirme a linha na plaqueta.",
+    sourceLabel: "Manual de instalação Elgin Split High Wall HJFC/HJQC, item 26 Autodiagnóstico",
+    sourceUrl: "https://www.saalao.com/ferramentas/codigos-de-erro-ar-condicionado/elgin",
+    codes: [
+      c("E5", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema", "Também pode aparecer como 5E.", ["5E"]),
+      c("E1", "Falha no sensor de temperatura ambiente interno", "sensor", "Interna", "Na linha Eco Dream, E1 é placa interna — confirme a linha."),
+      c("E2", "Falha no sensor de temperatura do condensador", "sensor", "Externa"),
+      c("E3", "Falha no sensor de temperatura do evaporador", "sensor", "Interna"),
+      c("E4", "Falha no retorno do motor PG (ventilador) interno", "ventilador-interno", "Interna", "Também pode aparecer como Fb.", ["Fb", "FB"]),
+      c("E0", "Proteção por sobrecorrente da unidade interna", "sobrecorrente", "Interna"),
+      c("E8", "Falha de comunicação entre display do painel e placa principal", "placa", "Interna"),
+      c("F0", "Falha no motor do ventilador da unidade externa", "ventilador-externo", "Externa"),
+      c("F1", "Falha no módulo IPM", "ipm", "Externa"),
+      c("F2", "Falha no módulo PFC", "tensao", "Externa"),
+      c("F3", "Falha na operação do compressor", "compressor", "Externa"),
+      c("F4", "Falha no sensor de temperatura de descarga", "sensor", "Externa"),
+      c("F5", "Proteção por temperatura do corpo do compressor", "descarga", "Externa"),
+      c("F6", "Falha no sensor de temperatura ambiente externo", "sensor", "Externa"),
+      c("F7", "Proteção por sobretensão e subtensão", "tensao", "Externa"),
+      c("F9", "Falha na memória EEPROM da unidade externa", "eeprom", "Externa"),
+      c("P3", "Proteção de baixa pressão — vazamento ou pouco gás", "refrigerante", "Sistema"),
+      c("P4", "Temperatura alta no condensador no resfriamento", "pressao-alta", "Externa"),
+      c("P5", "Proteção por temperatura de descarga alta", "descarga", "Externa"),
+      c("P7", "Proteção por congelamento da unidade interna", "congelamento", "Interna"),
+      c("H1", "Modo especial ativado pelo controle — não é defeito", "nao-defeito", "Interna", "Para sair: aperte DISPLAY 6 vezes seguidas (cada toque em até 2s); o aparelho apita 4 vezes."),
+    ],
+  },
+  {
+    id: "tcl",
+    name: "TCL",
+    howToRead:
+      "Código de 2 caracteres no display da evaporadora. E = comunicação/sensores/motor, P = proteções (tensão, temperatura, módulo). CL é lembrete de filtro sujo.",
+    variation: "Guia técnico SEMP TCL / manual de serviço TCL inverter. Linhas TCL variam (E5 e proteções P principalmente) — confirme no manual do modelo.",
+    sourceLabel: "Guia técnico de reparo SEMP TCL e manual de serviço TCL inverter",
+    sourceUrl: "https://seupaschoal.blog.br/codigo-de-erro-ar-condicionado-tcl/",
+    codes: [
+      c("E0", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema"),
+      c("E1", "Sensor de temperatura ambiente interno com falha", "sensor", "Interna"),
+      c("E2", "Sensor da serpentina da evaporadora com falha", "sensor", "Interna"),
+      c("E3", "Sensor da serpentina da condensadora com falha", "sensor", "Externa"),
+      c("E4", "Funcionamento anormal do circuito externo / refrigerante", "refrigerante", "Externa", "Confira válvulas, carga de gás e sensor externo."),
+      c("E5", "Configuração de modelo incorreta entre as unidades", "config", "Sistema", "Varia por linha TCL — em algumas é outra proteção. Confirme no manual."),
+      c("E6", "Falha no motor do ventilador da unidade interna", "ventilador-interno", "Interna"),
+      c("E7", "Sensor de temperatura da unidade externa com falha", "sensor", "Externa"),
+      c("E8", "Sensor do tubo de descarga do compressor com falha", "sensor", "Externa"),
+      c("P0", "Falha no módulo inteligente de energia (IPM)", "ipm", "Externa", "Em alguns guias aparece como E9.", ["E9"]),
+      c("EE", "Falha de memória EEPROM", "eeprom", "Sistema"),
+      c("P1", "Proteção por sobretensão ou subtensão", "tensao", "Externa"),
+      c("P4", "Proteção por temperatura alta na descarga do compressor", "descarga", "Externa"),
+      c("P6", "Proteção térmica / superaquecimento do sistema", "pressao-alta", "Externa", "Proteções P5–P7 variam por linha; confirme no manual."),
+      c("P9", "Falha no módulo de potência / acionamento do compressor", "compressor", "Externa"),
+      c("CL", "Lembrete de limpeza do filtro — não é defeito", "nao-defeito", "Interna", "Limpe o filtro e desligue/religue a energia para apagar."),
+    ],
+  },
+  {
+    id: "philco",
+    name: "Philco",
+    howToRead:
+      "Código de 2 caracteres no display da evaporadora. Na linha Inverter \"E\" (ex.: PAC24000IQFM15, PAC12QA), E0 é comunicação e E1–E3 são sensores. Outras linhas Philco usam F (sensores/ventilador) para falhas parecidas — confira a linha na plaqueta antes de interpretar.",
+    variation: "ATENÇÃO: a Philco muda o significado do mesmo código entre linhas (Inverter E, TFM9, on/off, FM). Tabela abaixo é da linha Inverter \"E\"; confirme a linha/modelo no manual.",
+    sourceLabel: "Tabelas Philco por linha, extraídas dos manuais do fabricante",
+    sourceUrl: "https://www.climaos.com.br/codigos-erro/philco",
+    codes: [
+      c("E0", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema", "Na linha on/off, comunicação pode aparecer como F6 — confirme a linha."),
+      c("E4", "Vazamento ou falha no sistema de refrigerante", "refrigerante", "Sistema", "O código aponta carga/circuito, não placa: teste de estanqueidade antes de completar gás."),
+      c("E1", "Falha no sensor de temperatura ambiente interno", "sensor", "Interna"),
+      c("E2", "Falha no sensor de temperatura do tubo interno (evaporadora)", "sensor", "Interna", "Na linha on/off, E2 é ventilador externo — confirme a linha na plaqueta."),
+      c("E3", "Falha no sensor de temperatura do tubo externo (condensadora)", "sensor", "Externa"),
+      c("E6", "Mau funcionamento do motor do ventilador interno", "ventilador-interno", "Interna"),
+      c("E7", "Falha no sensor de temperatura ambiente externa", "sensor", "Externa"),
+      c("E8", "Falha no sensor de temperatura de descarga externa", "sensor", "Externa"),
+      c("E9", "Falha do módulo IPM externo", "ipm", "Externa"),
+      c("EA", "Falha de detecção de corrente da unidade externa", "sobrecorrente", "Externa", "Circuito de leitura de corrente da placa externa: meça corrente e tensão antes de condenar a placa."),
+      c("EE", "Falha de memória EEPROM da placa externa", "eeprom", "Externa"),
+      c("EF", "Falha do motor do ventilador externo", "ventilador-externo", "Externa"),
+      c("EH", "Falha no sensor de temperatura de sucção externa", "sensor", "Externa"),
+      c("CF", "Lembrete de limpeza dos filtros — não é defeito", "nao-defeito", "Interna"),
+      c("DF", "Descongelamento (degelo) em operação — não é defeito", "nao-defeito", "Sistema", "Aparece no aquecimento; vapor na condensadora durante o degelo é normal."),
+    ],
+  },
+  {
+    id: "carrier",
+    name: "Carrier",
+    howToRead:
+      "Código de 2 caracteres no display da evaporadora (sem display, pelas piscadas dos LEDs Operation/Timer). E = comunicação/sensores internos, EC = vazamento, F = sensores/placa da externa, P = proteções do inverter. Tabela das linhas hi-wall inverter (42LV e X-Power).",
+    variation: "E5/E6 mudam entre linhas Carrier: no X-Power, E5 é sensor da serpentina (T2); no 42LV, E5/E6 agrupam sensores da condensadora/evaporadora e ambiente. No cassete, E2/E3/E4 são sensores. Confirme a linha na plaqueta.",
+    sourceLabel: "Manual de instalação Carrier Split Hi-Wall Inverter 42LV e manual de serviço Carrier X-Power",
+    sourceUrl: "https://pt.scribd.com/document/493231528/Catalogo-CARRIER-Split",
+    codes: [
+      c("E1", "Falha de comunicação entre unidade interna e externa", "comunicacao", "Sistema"),
+      c("EC", "Detecção de vazamento/falta de refrigerante", "refrigerante", "Sistema", "Procure o vazamento antes de recarregar — completar sem corrigir volta em semanas."),
+      c("E0", "Erro de parâmetro na memória EEPROM da unidade interna", "eeprom", "Interna"),
+      c("E2", "Erro de sinal de tensão (zero-crossing) da placa interna", "placa", "Interna", "No cassete Carrier, E2 é sensor de ambiente — confirme a linha."),
+      c("E3", "Ventilador da evaporadora com velocidade fora de controle", "ventilador-interno", "Interna", "No cassete Carrier, E3 é sensor da serpentina — confirme a linha."),
+      c("E4", "Sensor de temperatura ambiente interno (T1) aberto ou em curto", "sensor", "Interna", "No cassete Carrier, E4 é sensor de degelo da externa — confirme a linha."),
+      c("E5", "Sensor da serpentina da evaporadora (T2) aberto ou em curto", "sensor", "Interna", "No 42LV, E5 agrupa sensor da condensadora ou do ambiente — confirme a linha."),
+      c("E6", "Sensor de temperatura da evaporadora ou do ambiente aberto ou em curto (42LV)", "sensor", "Interna", "Código da tabela 42LV; outras linhas Carrier podem não usar E6."),
+      c("F1", "Sensor de temperatura ambiente externo (T4) aberto ou em curto", "sensor", "Externa"),
+      c("F2", "Sensor da serpentina do condensador (T3) aberto ou em curto", "sensor", "Externa"),
+      c("F3", "Sensor de temperatura de descarga do compressor (T5) aberto ou em curto", "sensor", "Externa"),
+      c("F4", "Erro de parâmetro na memória EEPROM da unidade externa", "eeprom", "Externa"),
+      c("F5", "Ventilador da unidade externa com velocidade fora de controle", "ventilador-externo", "Externa"),
+      c("P0", "Proteção do módulo IPM / alta corrente no IGBT", "ipm", "Externa"),
+      c("P1", "Proteção por sobretensão ou tensão muito baixa", "tensao", "Externa"),
+      c("P2", "Proteção por alta temperatura do topo do compressor", "descarga", "Externa"),
+      c("P4", "Erro de acionamento do compressor inverter (placa inverter)", "compressor", "Externa"),
+    ],
+  },
+  {
+    id: "agratto",
+    name: "Agratto",
+    howToRead:
+      "Código de 2 caracteres no painel da evaporadora. Tabela abaixo é da linha inverter ICS/ICST (Neo): E = sensores/comunicação, F = módulo/motor da externa, P = proteções. Nas linhas on/off (ACS, CCS, ECS) e DCS o mesmo código muda de significado — confira as letras do modelo na plaqueta.",
+    variation: "ATENÇÃO: Agratto muda o significado por linha (ACS/CCS/ECS/ICS/DCS). Ex.: F1 é IPM no ICS, mas sensor de ambiente no CCS/DCS. Confirme a linha antes de agir.",
+    sourceLabel: "Manual Agratto Split Hi-Wall (ACS/CCS/ECS/ICS/DCS), capítulo Auto-Diagnóstico",
+    sourceUrl:
+      "https://cdn2.centralar.com.br/centralar/mds/manuais/agratto/inverter/2400/ar-condicionado-split-hw-inverter-neo-agratto-12000-btus-frio-220v-monofasico-ics12f-r4-02-2400-manual.pdf",
+    codes: [
+      c("E5", "Falha de comunicação entre unidade interna e externa (ICS/ICST)", "comunicacao", "Sistema", "Na linha DCS, comunicação é F6 — confirme a linha."),
+      c("E1", "Falha no sensor de temperatura do ambiente interno (ICS/ICST)", "sensor", "Interna", "No ACS, E1 é sensor externo; no DCS, passagem por zero da placa — confirme a linha."),
+      c("E2", "Falha no sensor de temperatura da serpentina externa (ICS/ICST)", "sensor", "Externa", "No ECS, E2 é motor do ventilador interno — confirme a linha."),
+      c("E3", "Falha no sensor de temperatura da serpentina interna (ICS/ICST)", "sensor", "Interna"),
+      c("E4", "Falha no retorno (feedback) do motor PG interno (ICS/ICST)", "ventilador-interno", "Interna"),
+      c("F0", "Falha de retorno do motor DC do ventilador externo (ICS/ICST)", "ventilador-externo", "Externa"),
+      c("F1", "Falha do módulo IPM (ICS/ICST)", "ipm", "Externa", "No CCS/DCS, F1 é sensor de ambiente — confirme a linha."),
+      c("F2", "Falha do módulo PFC (ICS/ICST)", "tensao", "Externa"),
+      c("F3", "Falha na operação do compressor (ICS/ICST)", "compressor", "Externa"),
+      c("F4", "Falha no sensor de temperatura de descarga (ICS/ICST)", "sensor", "Externa"),
+      c("F5", "Proteção da tampa superior (topo) do compressor (ICS/ICST)", "descarga", "Externa"),
+      c("F6", "Falha no sensor de temperatura ambiente externo (ICS/ICST)", "sensor", "Externa", "Na linha DCS, F6 é comunicação — confirme a linha."),
+      c("F7", "Proteção por sobretensão ou subtensão (ICS/ICST)", "tensao", "Externa"),
+      c("F8", "Falha de comunicação do módulo da unidade externa (ICS/ICST)", "comunicacao", "Externa"),
+      c("F9", "Falha na memória EEPROM da unidade externa (ICS/ICST)", "eeprom", "Externa"),
+      c("FA", "Falha no sensor de temperatura de sucção (ICS/ICST)", "sensor", "Externa"),
+      c("P4", "Proteção por sobrecarga (ICS/ICST)", "sobrecorrente", "Externa"),
+      c("P5", "Proteção por temperatura de descarga (ICS/ICST)", "descarga", "Externa"),
+      c("P6", "Proteção por alta temperatura (ICS/ICST)", "pressao-alta", "Externa"),
+      c("P7", "Proteção contra congelamento (ICS/ICST)", "congelamento", "Interna", "Filtro sujo e fluxo fraco são a causa mais comum."),
+    ],
+  },
+  {
+    id: "hitachi",
+    name: "Hitachi",
+    howToRead:
+      "Hitachi split residencial (linha RACIV) não mostra letra no display: o código é a contagem de piscadas do LED. INT = piscadas do LED Timer (laranja) da evaporadora; EXT = piscadas do LED de operação da condensadora. Conte um ciclo completo, espere a pausa e conte de novo para confirmar — a mesma contagem muda de significado entre interna e externa.",
+    variation: "A contagem pode variar entre faixas de potência (RACIV09–12 x RACIV18–22 usam placas diferentes). Confirme o modelo exato na etiqueta da condensadora e no manual.",
+    sourceLabel: "Tabelas Hitachi Split RACIV por piscadas de LED (evaporadora e condensadora)",
+    sourceUrl: "https://blog.centralar.com.br/codigos-de-erro-hitachi/",
+    codes: [
+      c("INT-3", "LED Timer da evaporadora, 3 piscadas: fusível do borne queimado ou problema de comunicação", "comunicacao", "Sistema", "Se o cabo de interligação romper/curto-circuitar, o fusível queima. Confira cabo e borne antes de trocar o fusível."),
+      c("INT-12", "LED Timer da evaporadora, 12 piscadas: cabo de interligação solto/rompido ou falha de comunicação", "comunicacao", "Sistema"),
+      c("INT-1", "LED Timer da evaporadora, 1 piscada: válvula de reversão, bloqueio no ciclo frigorífico ou vazamento", "valvula", "Sistema", "Confira também carga de gás e obstrução do ciclo antes de condenar a válvula."),
+      c("INT-2", "LED Timer da evaporadora, 2 piscadas: operação forçada da unidade externa — não é defeito", "nao-defeito", "Sistema"),
+      c("INT-4", "LED Timer da evaporadora, 4 piscadas: defeito na unidade externa", "placa", "Externa", "Leia a contagem de piscadas do LED da condensadora (códigos EXT) para saber qual falha é."),
+      c("INT-5", "LED Timer da evaporadora, 5 piscadas: defeito no relé de potência da placa interna", "placa", "Interna"),
+      c("INT-9", "LED Timer da evaporadora, 9 piscadas: termistor (sensor) interno anormal", "sensor", "Interna"),
+      c("INT-10", "LED Timer da evaporadora, 10 piscadas: motor do ventilador interno travado ou com defeito", "ventilador-interno", "Interna", "Confira conector do motor e obstrução na turbina primeiro."),
+      c("INT-13", "LED Timer da evaporadora, 13 piscadas: EEPROM ou microcontrolador da placa interna com defeito", "eeprom", "Interna"),
+      c("EXT-9", "LED da condensadora, 9 piscadas: erro de comunicação entre as unidades", "comunicacao", "Sistema"),
+      c("EXT-2", "LED da condensadora, 2 piscadas: corte por pico de corrente do compressor", "sobrecorrente", "Externa"),
+      c("EXT-3", "LED da condensadora, 3 piscadas: rotação do compressor abaixo do normal", "compressor", "Externa"),
+      c("EXT-4", "LED da condensadora, 4 piscadas: falha na comutação/ligação do compressor", "compressor", "Externa", "Confira conector e cabos do compressor antes de condenar peça."),
+      c("EXT-5", "LED da condensadora, 5 piscadas: corte por sobrecarga inferior — suspeite de pouca carga/vazamento", "refrigerante", "Externa", "Confira obstrução da saída de ar da condensadora e carga de gás."),
+      c("EXT-6", "LED da condensadora, 6 piscadas: temperatura alta no termistor OH (descarga quente)", "descarga", "Externa", "Ventilação da condensadora e vazamento de gás são as causas mais comuns."),
+      c("EXT-7", "LED da condensadora, 7 piscadas: termistor (sensor) anormal", "sensor", "Externa"),
+      c("EXT-10", "LED da condensadora, 10 piscadas: fonte de alimentação/tensão anormal", "tensao", "Externa"),
+      c("EXT-11", "LED da condensadora, 11 piscadas: ventilador externo parado por vento forte — não é defeito", "nao-defeito", "Externa", "Para por segurança e reinicia sozinho; só investigue se repetir sem vento."),
+      c("EXT-12", "LED da condensadora, 12 piscadas: ventilador externo travado", "ventilador-externo", "Externa"),
+      c("EXT-13", "LED da condensadora, 13 piscadas: erro de leitura da memória EEPROM", "eeprom", "Externa"),
+      c("EXT-14", "LED da condensadora, 14 piscadas: tensão DC anormal no circuito do compressor", "tensao", "Externa"),
+    ],
+  },
+];
+
+const TOTAL_CODES = BRANDS.reduce((n, b) => n + b.codes.length, 0);
+
+function normalizeCode(raw) {
+  return raw.toUpperCase().replace(/[\s\-_]/g, "");
+}
+
+/** Casa a busca com um código, aceitando aliases e zeros omitidos (CH5 = CH05). */
+function codeMatches(query, code) {
+  const q = normalizeCode(query);
+  if (!q) return false;
+  const targets = [code.code, ...(code.aliases ?? [])].map(normalizeCode);
+  if (targets.some((t) => t === q || t.startsWith(q))) return true;
+  // CH5 -> CH05, E1 (samsung) não: só preenche zero após letras
+  const m = q.match(/^([A-Z]+)(\d)$/);
+  if (m) {
+    const padded = `${m[1]}0${m[2]}`;
+    if (targets.some((t) => t === padded)) return true;
+  }
+  return false;
+}
+
+</script>
+<script>
+(function(){
+"use strict";
+var FAV_KEY="codigos-erro-favoritos", REC_KEY="codigos-erro-recentes";
+var QUICK=["CH05","E101","E6","E1","U4","EC","E5","E0"];
+var app=document.getElementById("app");
+var view={kind:"home"};
+var query="";
+var checked={};
+
+function load(key){try{var r=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(r)?r:[]}catch(e){return[]}}
+function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
+var favorites=load(FAV_KEY), recents=load(REC_KEY);
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function brandById(id){for(var i=0;i<BRANDS.length;i++)if(BRANDS[i].id===id)return BRANDS[i];return null}
+function findCode(bid,code){var b=brandById(bid);if(!b)return null;
+  for(var i=0;i<b.codes.length;i++)if(b.codes[i].code===code)return{brand:b,entry:b.codes[i]};return null}
+function isFav(bid,code){return favorites.some(function(f){return f.brandId===bid&&f.code===code})}
+
+function warnHTML(){
+  return '<div class="warn" role="note"><strong>Antes de trocar qualquer peça:</strong> '+
+  'o código pode variar por modelo, linha e ano. Confirme no manual do aparelho da plaqueta. '+
+  'Esta ferramenta orienta a verificação — <strong style="color:inherit">não fecha diagnóstico</strong>.</div>';
+}
+function rowHTML(brand,entry,showBrand){
+  var nf=entry.family==="nao-defeito";
+  return '<button type="button" class="row" data-open="'+esc(brand.id)+'" data-code="'+esc(entry.code)+'" '+
+    'aria-label="'+esc(brand.name+" código "+entry.code+": "+entry.meaning)+'">'+
+    '<span class="badge'+(nf?" ok":"")+'">'+esc(entry.code)+'</span>'+
+    '<span class="rm"><b>'+esc(entry.meaning)+'</b><span>'+
+    (showBrand?esc(brand.name)+" · ":"")+esc(entry.unit)+
+    (nf?" · não é defeito":"")+(isFav(brand.id,entry.code)?" · ★ favorito":"")+
+    '</span></span><span class="chev" aria-hidden="true">›</span></button>';
+}
+
+function renderHome(){
+  var searching=normalizeCode(query).length>=2;
+  var results=[];
+  if(searching){
+    var q=normalizeCode(query);
+    BRANDS.forEach(function(b){b.codes.forEach(function(e){
+      if(codeMatches(query,e))results.push({brand:b,entry:e});});});
+    results.sort(function(a,b){
+      return (normalizeCode(a.entry.code)===q?0:1)-(normalizeCode(b.entry.code)===q?0:1);});
+    results=results.slice(0,30);
+  }
+  var h='<p class="kicker">❄️ Split inverter · consulta de campo</p>'+
+    '<h1>Qual código<br>apareceu?</h1>'+
+    '<p class="sub">'+TOTAL_CODES+' códigos de '+BRANDS.length+' marcas, baseados em manuais e fontes técnicas dos fabricantes '+
+    '(fonte de cada marca no fim da página): o que significa, o que pode ser (do mais comum ao menos comum) e o que verificar primeiro.</p>'+
+    '<label class="lbl" for="busca">Busca rápida por código</label>'+
+    '<input id="busca" class="search" type="text" autocomplete="off" autocapitalize="characters" '+
+    'placeholder="Ex.: CH05, E101, E6, U4…" value="'+esc(query)+'" aria-label="Buscar código de erro em todas as marcas">'+
+    '<div class="chips">'+QUICK.map(function(c){
+      return '<button type="button" class="chip" data-chip="'+c+'" aria-label="Buscar código '+c+'">'+c+'</button>'}).join("")+
+    (query?'<button type="button" class="chip dim" data-clear="1">Limpar</button>':"")+'</div>'+
+    warnHTML();
+  if(searching){
+    h+='<section aria-label="Resultados da busca"><h2>'+
+      (results.length?results.length+" resultado"+(results.length>1?"s":"")+' para “'+esc(query.trim().toUpperCase())+'”'
+        :'Nenhum código “'+esc(query.trim().toUpperCase())+'” na base')+'</h2>';
+    if(!results.length){
+      h+='<p class="empty">Confira se leu o código completo (Samsung mostra em duas metades; Fujitsu é contagem de piscadas) '+
+        'e tente pela marca. Código fora da base: consulte o manual do modelo — não chute significado.</p>';
+    }else{
+      h+='<div class="grid">'+results.map(function(r){return rowHTML(r.brand,r.entry,true)}).join("")+'</div>';
+    }
+    h+='</section>';
+  }else{
+    h+='<section aria-label="Escolher marca"><h2>Ou toque na marca do aparelho</h2><div class="brands">'+
+      BRANDS.map(function(b){
+        return '<button type="button" class="brand" data-brand="'+esc(b.id)+'" aria-label="Ver códigos '+esc(b.name)+'">'+
+          '<span class="bn">'+esc(b.name)+'</span><span class="bc">'+b.codes.length+' códigos ›</span></button>'}).join("")+
+      '</div></section>';
+    var favs=favorites.map(function(f){return findCode(f.brandId,f.code)}).filter(Boolean);
+    if(favs.length){
+      h+='<section aria-label="Favoritos"><h2>★ Seus favoritos</h2><div class="grid">'+
+        favs.map(function(f){return rowHTML(f.brand,f.entry,true)}).join("")+'</div></section>';
+    }
+    var recs=recents.map(function(r){return findCode(r.brandId,r.code)}).filter(Boolean);
+    if(recs.length){
+      h+='<section aria-label="Consultados recentemente"><h2>Consultados há pouco</h2><div class="chips">'+
+        recs.map(function(f){
+          return '<button type="button" class="chip" style="color:var(--text)" data-open="'+esc(f.brand.id)+'" data-code="'+esc(f.entry.code)+'">'+
+            esc(f.brand.name)+' <span style="color:var(--accent)">'+esc(f.entry.code)+'</span></button>'}).join("")+
+        '</div></section>';
+    }
+  }
+  var steps=[
+    "Anote o código completo e o modelo da plaqueta antes de desligar qualquer coisa.",
+    "Desligue no disjuntor por 5 minutos e religue uma vez — oscilação de energia gera código falso.",
+    "Código voltou? Siga o “verifique primeiro” na ordem: cabo e conector antes de placa, sensor medido antes de trocado.",
+    "Aparelho na garantia: pare onde a ferramenta mandar e chame a autorizada."];
+  h+='<section aria-label="Como usar em campo"><h2>Como usar em campo</h2><ol class="steps">'+
+    steps.map(function(s,i){return '<li><span class="num">'+(i+1)+'</span><span>'+esc(s)+'</span></li>'}).join("")+
+    '</ol></section>';
+  h+='<footer><b>Fontes dos códigos</b><ul>'+
+    BRANDS.map(function(b){return '<li><b>'+esc(b.name)+':</b> <a href="'+esc(b.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(b.sourceLabel)+'</a></li>'}).join("")+
+    '</ul><p>Serviço em parte elétrica e circuito frigorífico é para profissional habilitado. '+
+    'Em caso de cheiro de queimado, fumaça ou disjuntor desarmando repetido, desligue e não religue.</p></footer>';
+  app.innerHTML=h;
+  var input=document.getElementById("busca");
+  input.addEventListener("input",function(){
+    query=input.value;
+    var pos=input.selectionStart;
+    renderHome();
+    var ni=document.getElementById("busca");
+    ni.focus(); try{ni.setSelectionRange(pos,pos)}catch(e){}
+  });
+}
+
+var brandFilter="";
+function renderBrand(brandId){
+  var brand=brandById(brandId); if(!brand){view={kind:"home"};render();return}
+  var q=normalizeCode(brandFilter), low=brandFilter.trim().toLowerCase();
+  var codes=brand.codes.filter(function(e){
+    return !q||codeMatches(brandFilter,e)||e.meaning.toLowerCase().indexOf(low)>=0;});
+  var h='<button type="button" class="back" data-home="1">← Marcas</button>'+
+    '<h1 style="margin-top:1rem">'+esc(brand.name)+'</h1>'+
+    '<p class="count">'+brand.codes.length+' códigos mais comuns · split inverter residencial</p>'+
+    '<div class="readbox"><span class="t">Como ler o código '+esc(brand.name)+'</span>'+
+    '<p>'+esc(brand.howToRead)+'</p><p class="var">'+esc(brand.variation)+'</p></div>'+
+    '<label class="lbl" for="filtro">Digite o código ou uma palavra (ex.: sensor, comunicação)</label>'+
+    '<input id="filtro" class="search soft" type="text" autocomplete="off" autocapitalize="characters" '+
+    'placeholder="Código '+esc(brand.name)+'…" value="'+esc(brandFilter)+'" aria-label="Filtrar códigos '+esc(brand.name)+'">'+
+    '<div class="grid">'+codes.map(function(e){return rowHTML(brand,e,false)}).join("")+'</div>';
+  if(!codes.length){
+    h+='<p class="empty">Nenhum código '+esc(brand.name)+' bate com “'+esc(brandFilter)+'” nesta base. '+
+      'Confira a leitura do código e o modelo na plaqueta; fora da base, só o manual do aparelho confirma o significado.</p>';
+  }
+  h+='<p class="src">Fonte: <a href="'+esc(brand.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(brand.sourceLabel)+'</a></p>';
+  app.innerHTML=h;
+  var input=document.getElementById("filtro");
+  input.addEventListener("input",function(){
+    brandFilter=input.value;
+    var pos=input.selectionStart;
+    renderBrand(brandId);
+    var ni=document.getElementById("filtro");
+    ni.focus(); try{ni.setSelectionRange(pos,pos)}catch(e){}
+  });
+}
+
+function renderDetail(brandId,code){
+  var found=findCode(brandId,code); if(!found){view={kind:"home"};render();return}
+  var brand=found.brand, entry=found.entry, guide=FAMILY_GUIDES[entry.family];
+  var nf=entry.family==="nao-defeito", fav=isFav(brandId,code);
+  var doneCount=Object.keys(checked).filter(function(k){return checked[k]}).length;
+  var related=brand.codes.filter(function(c){return c.code!==entry.code&&c.family===entry.family}).slice(0,4);
+  var h='<div class="topbar">'+
+    '<button type="button" class="back" data-brand="'+esc(brand.id)+'">← '+esc(brand.name)+'</button>'+
+    '<button type="button" class="back" data-home="1">Início</button>'+
+    '<button type="button" class="back fav'+(fav?" on":"")+'" data-fav="1" aria-pressed="'+fav+'">'+
+    (fav?"★ Favorito":"☆ Favoritar")+'</button></div>'+
+    '<div class="hero"><p class="unit">'+esc(brand.name)+' · unidade '+esc(entry.unit.toLowerCase())+'</p>'+
+    '<p class="code'+(nf?" ok":"")+'">'+esc(entry.code)+'</p>'+
+    '<h1>'+esc(entry.meaning)+'</h1>'+
+    (entry.note?'<p class="note">'+esc(entry.note)+'</p>':"")+'</div>'+
+    '<section aria-label="O que pode ser"><h2>Pode ser… <span class="hint">(do mais comum ao menos comum)</span></h2>'+
+    '<ol class="steps">'+guide.causes.map(function(c,i){
+      return '<li><span class="num'+(i?" plain":"")+'">'+(i+1)+'</span><span>'+
+        (i===0?'<span class="cause-main">Causa mais comum: </span>':"")+esc(c)+'</span></li>'}).join("")+
+    '</ol></section>'+
+    '<section aria-label="O que verificar primeiro"><h2>Verifique primeiro <span class="hint">('+doneCount+'/'+guide.checks.length+' feitos)</span></h2>'+
+    '<div class="grid">'+guide.checks.map(function(c,i){
+      return '<label class="check'+(checked[i]?" done":"")+'">'+
+        '<input type="checkbox" data-check="'+i+'" '+(checked[i]?"checked":"")+' aria-label="Verificação '+(i+1)+'">'+
+        '<span>'+esc(c)+'</span></label>'}).join("")+'</div></section>'+
+    '<section aria-label="Ferramentas e testes"><h2>Ferramentas / testes</h2><div class="tools">'+
+    guide.tools.map(function(t){return '<span class="tool">🔧 '+esc(t)+'</span>'}).join("")+'</div></section>'+
+    '<div class="stop"><h2>⛔ Pare e chame a autorizada se…</h2><p>'+esc(guide.stop)+'</p></div>'+
+    '<button type="button" class="copy" data-copy="1">Copiar resumo p/ cliente (WhatsApp)</button>'+
+    warnHTML();
+  if(related.length){
+    h+='<section aria-label="Códigos parecidos"><h2>Códigos parecidos na '+esc(brand.name)+'</h2>'+
+      '<div class="grid">'+related.map(function(e){return rowHTML(brand,e,false)}).join("")+'</div></section>';
+  }
+  h+='<p class="src">Fonte do significado: <a href="'+esc(brand.sourceUrl)+'" target="_blank" rel="noreferrer">'+
+    esc(brand.sourceLabel)+'</a>. '+esc(brand.variation)+'</p>';
+  app.innerHTML=h;
+  app.querySelectorAll("[data-check]").forEach(function(box){
+    box.addEventListener("change",function(){
+      checked[box.getAttribute("data-check")]=box.checked;
+      renderDetail(brandId,code);
+    });
+  });
+  var copyBtn=app.querySelector("[data-copy]");
+  copyBtn.addEventListener("click",function(){
+    var summary=[brand.name+" "+entry.code+" — "+entry.meaning,
+      "Pode ser: "+(guide.causes[0]||""),
+      "Verificar primeiro: "+guide.checks.slice(0,3).join(" "),
+      "Código pode variar por modelo/ano — confirmar no manual do aparelho."].join("\n");
+    function done(){copyBtn.textContent="✓ Resumo copiado — cole no WhatsApp"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=summary; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");done()}catch(e){copyBtn.textContent="Não foi possível copiar"}
+      document.body.removeChild(ta);
+    }
+  });
+  var favBtn=app.querySelector("[data-fav]");
+  favBtn.addEventListener("click",function(){
+    if(isFav(brandId,code)) favorites=favorites.filter(function(f){return !(f.brandId===brandId&&f.code===code)});
+    else favorites=[{brandId:brandId,code:code}].concat(favorites);
+    save(FAV_KEY,favorites);
+    renderDetail(brandId,code);
+  });
+}
+
+function openDetail(brandId,code){
+  view={kind:"detail",brandId:brandId,code:code};
+  checked={};
+  recents=[{brandId:brandId,code:code}].concat(
+    recents.filter(function(r){return !(r.brandId===brandId&&r.code===code)})).slice(0,6);
+  save(REC_KEY,recents);
+  render();
+}
+function render(){
+  if(view.kind==="home")renderHome();
+  else if(view.kind==="brand")renderBrand(view.brandId);
+  else renderDetail(view.brandId,view.code);
+  window.scrollTo(0,0);
+}
+app.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-open],[data-brand],[data-home],[data-chip],[data-clear]");
+  if(!t)return;
+  if(t.hasAttribute("data-open"))openDetail(t.getAttribute("data-open"),t.getAttribute("data-code"));
+  else if(t.hasAttribute("data-brand")){brandFilter="";view={kind:"brand",brandId:t.getAttribute("data-brand")};render()}
+  else if(t.hasAttribute("data-home")){view={kind:"home"};render()}
+  else if(t.hasAttribute("data-chip")){query=t.getAttribute("data-chip");renderHome()}
+  else if(t.hasAttribute("data-clear")){query="";renderHome()}
+});
+render();
+})();
+</script>
+
+<style>
+#chatFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9998;width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:28px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .18s}
+#chatFab:active{transform:translateY(-4px) scale(1.05)}
+#chatFab small{display:block;font-size:9px;font-weight:900;letter-spacing:.04em}
+#chatBox{position:fixed;right:12px;bottom:92px;z-index:9999;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 120px));background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden}
+#chatBox.open{display:flex}
+.chatHead{padding:14px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+.chatHeadText{flex:1;min-width:0}
+.chatHead b{font-size:1.05rem}.chatHead span{display:block;color:var(--dim);font-size:.82rem;margin-top:2px}
+#chatClose{flex-shrink:0;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:28px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .18s}
+#chatClose:active{transform:translateY(-3px) scale(1.05)}
+#chatMsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:.94rem;white-space:pre-wrap}
+.msg.bot{background:var(--surface-2);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.me{background:var(--accent);color:var(--on-accent);align-self:flex-end;border-bottom-right-radius:5px;font-weight:700}
+.msg b{color:var(--accent)} .msg.me b{color:inherit}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.quick button{border:1px solid var(--border);border-radius:999px;padding:7px 11px;min-height:36px;font-weight:800;color:var(--accent);background:var(--surface-2)}
+.chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--surface-2)}
+.chatForm input{flex:1;min-width:0;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:12px;font-size:16px}
+.chatForm button{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:0 16px;font-weight:900;transition:transform .18s}
+.chatForm button:active{transform:translateY(-3px)}
+</style>
+<button id="chatFab" aria-label="Abrir conversa de códigos">💬<small>CÓDIGO</small></button>
+<section id="chatBox" aria-label="Conversa de códigos de erro">
+ <div class="chatHead"><div class="chatHeadText"><b>🔧 Conversa do técnico</b><span>Digita marca + código. Ex.: LG CH05, Samsung E101, Midea E6</span></div><button id="chatClose" type="button" aria-label="Fechar conversa">×</button></div>
+ <div id="chatMsgs"></div>
+ <div class="quick"><button data-q="LG CH05">LG CH05</button><button data-q="Samsung E101">Samsung E101</button><button data-q="Midea E6">Midea E6</button><button data-q="Gree E6">Gree E6</button></div>
+ <form class="chatForm" id="chatForm"><input id="chatInput" placeholder="Marca e código…" autocomplete="off"><button>Enviar</button></form>
+</section>
+<script>
+(function(){
+var fab=document.getElementById('chatFab'),box=document.getElementById('chatBox'),msgs=document.getElementById('chatMsgs'),form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),closeBtn=document.getElementById('chatClose');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(text,me){var d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function norm(s){return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')}
+function findBrand(text){var n=norm(text);for(var i=0;i<BRANDS.length;i++){if(n.indexOf(norm(BRANDS[i].name))>=0)return BRANDS[i]}return null}
+function findCodes(text,brand){
+ var tokens=text.toUpperCase().match(/[A-Z]{1,3}\s?-?\d{1,4}|[A-Z]\d|[A-Z]{2}\b/g)||[];
+ var pools=brand?[brand]:BRANDS, out=[];
+ tokens.forEach(function(tok){
+   pools.forEach(function(b){b.codes.forEach(function(e){
+     if(codeMatches(tok,e)&&normalizeCode(tok).length>=2){
+       var exact=normalizeCode(e.code)===normalizeCode(tok)||(e.aliases||[]).some(function(a){return normalizeCode(a)===normalizeCode(tok)});
+       out.push({brand:b,entry:e,exact:exact});
+     }})});
+ });
+ // exact first, dedupe
+ out.sort(function(a,b){return b.exact-a.exact});
+ var seen={},res=[];out.forEach(function(x){var k=x.brand.id+x.entry.code;if(!seen[k]){seen[k]=1;res.push(x)}});
+ return res;
+}
+function answer(text){
+ var brand=findBrand(text), hits=findCodes(text,brand);
+ if(!hits.length){
+   if(brand) return 'Não achei esse código na <b>'+esc(brand.name)+'</b> aqui. Confere o display: é letra+número mesmo? Me manda do jeitinho que aparece, ex.: <b>'+esc(brand.name)+' '+(brand.codes[0]?esc(brand.codes[0].code):'E1')+'</b>. Se piscar LED, me diz quantas piscadas.';
+   return 'Me manda <b>marca + código</b> que eu puxo da base na hora. Ex.: <b>LG CH05</b>, <b>Samsung E101</b>, <b>Daikin U4</b>. Marcas aqui: '+BRANDS.map(function(b){return esc(b.name)}).join(', ')+'.';
+ }
+ var exact=hits.filter(function(h){return h.exact});
+ var list=(exact.length?exact:hits).slice(0,4);
+ if(!brand && list.length>1 && new Set(list.map(function(h){return h.brand.id})).size>1){
+   return 'Esse código existe em mais de uma marca, e a causa muda. Qual é a tua?\n\n'+list.map(function(h){return '• <b>'+esc(h.brand.name)+' '+esc(h.entry.code)+'</b> — '+esc(h.entry.meaning)}).join('\n')+'\n\nResponde tipo: <b>'+esc(list[0].brand.name)+' '+esc(list[0].entry.code)+'</b>';
+ }
+ var h=list[0],e=h.entry,g=FAMILY_GUIDES[e.family]||{};
+ var out='<b>'+esc(h.brand.name)+' '+esc(e.code)+'</b> — '+esc(e.meaning)+'.\n';
+ if(e.note)out+='\n📌 '+esc(e.note)+'\n';
+ if(g.causes&&g.causes.length)out+='\n<b>Causa mais comum primeiro:</b>\n'+g.causes.slice(0,3).map(function(c,i){return (i+1)+'. '+esc(c)}).join('\n')+'\n';
+ if(g.checks&&g.checks.length)out+='\n<b>Verifica nessa ordem:</b>\n'+g.checks.slice(0,5).map(function(c,i){return (i+1)+'. '+esc(c)}).join('\n')+'\n';
+ if(g.tools&&g.tools.length)out+='\n🧰 '+g.tools.map(esc).join(' · ')+'\n';
+ if(g.stop)out+='\n⚠️ '+esc(g.stop)+'\n';
+ out+='\nConfirma no manual da plaqueta antes de trocar peça — código varia por modelo/ano. Quer que eu detalhe algum passo?';
+ return out;
+}
+var greeted=false;
+fab.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open')){if(!greeted){greeted=true;add('Fala, técnico 🔧 Travou num código na frente do cliente?\nMe manda <b>marca + código</b> que eu te digo a causa mais comum e o que verificar primeiro.')}setTimeout(function(){input.focus()},80)}};
+closeBtn.onclick=function(){box.classList.remove('open');fab.focus()};
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&box.classList.contains('open')){box.classList.remove('open');fab.focus()}});
+form.onsubmit=function(ev){ev.preventDefault();var t=input.value.trim();if(!t)return;add(esc(t),true);input.value='';setTimeout(function(){add(answer(t))},250)};
+box.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){add(esc(b.dataset.q),true);setTimeout(function(){add(answer(b.dataset.q))},250)}});
+})();
+</script>
+</body>
+</html>
